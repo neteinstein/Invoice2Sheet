@@ -120,10 +120,20 @@ jobs:
           \`*-playstore.aab\` is the same release as the Play Store bundle. Each \`*-mapping.txt\` is R8's rename table for its flavor's build. A stack trace from it only becomes readable through the matching file (\`retrace <mapping.txt> <trace.txt>\`)." \
             --generate-notes
 
+      # The `secrets` context isn't available in step-level `if:` conditions, so the presence check
+      # happens here (env is allowed) and is passed along as a step output.
+      - name: Check Play publisher credentials
+        id: play_creds
+        env:
+          ANDROID_PUBLISHER_CREDENTIALS: ${{ secrets.ANDROID_PUBLISHER_CREDENTIALS }}
+        run: echo "has_credentials=${{ env.ANDROID_PUBLISHER_CREDENTIALS != '' }}" >> "$GITHUB_OUTPUT"
+
       # Play Console upload (internal track unless the PLAY_TRACK variable says otherwise). Skipped,
       # not failed, until the service-account key is set: the GitHub Release above is already out.
       # The first bundle for a new app must be uploaded by hand in the Play Console (README.md).
       - name: Publish to Google Play
+        id: publish_play
+        if: steps.play_creds.outputs.has_credentials == 'true'
         env:
           ANDROID_PUBLISHER_CREDENTIALS: ${{ secrets.ANDROID_PUBLISHER_CREDENTIALS }}
           PLAY_TRACK: ${{ vars.PLAY_TRACK }}
@@ -133,9 +143,16 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           APP_VERSION_CODE: ${{ github.run_number }}
           APP_VERSION_NAME: ${{ env.VERSION_NAME }}
+        run: ./gradlew :androidApp:publishPlaystoreReleaseBundle --stacktrace
+
+      # A 403 here is almost always the Play Console service account's standing (not invited to this
+      # app, no first manual release yet, the Android Publisher API not enabled, or a permission grant
+      # still propagating), not anything in this repo.
+      - name: Google Play publish failure hint
+        if: failure() && steps.publish_play.outcome == 'failure'
         run: |
-          if [ -z "$ANDROID_PUBLISHER_CREDENTIALS" ]; then
-            echo "::notice::ANDROID_PUBLISHER_CREDENTIALS is not set - skipped the Google Play upload (see README.md → Android releases)."
-            exit 0
-          fi
-          ./gradlew :androidApp:publishPlaystoreReleaseBundle --stacktrace
+          echo "::error::publishPlaystoreReleaseBundle failed. If it was a 403/PERMISSION_DENIED from androidpublisher.googleapis.com, check the service account's app access and permissions in the Play Console, that the first bundle was uploaded by hand, and that the Google Play Android Developer API is enabled (README.md → Android releases). The GitHub Release above is already published."
+
+      - name: Skip Google Play publish
+        if: steps.play_creds.outputs.has_credentials != 'true'
+        run: echo "::notice::ANDROID_PUBLISHER_CREDENTIALS is not set - skipped the Google Play upload (see README.md → Android releases)."
