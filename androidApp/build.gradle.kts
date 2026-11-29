@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "org.neteinstein.snap2sheet"
+    namespace = "org.neteinstein.receipt2sheet"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.neteinstein.snap2sheet"
+        applicationId = "org.neteinstein.receipt2sheet"
         minSdk = 24
         targetSdk = 36
         // .github/workflows/release.yml sets these from the Actions run number, so every release gets a

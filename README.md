@@ -7,8 +7,8 @@ An app to snap a picture of an invoice and place it on Google Sheets.
 The product name is **Invoice2Sheet** (the codebase is still called Snap2Sheet). Scan an invoice's QR code and it's
 parsed and appended as a row to a Google Sheet you choose, no typing required.
 
-Read the [Privacy Policy](https://invoice2sheet.pedrovicente.pt/privacy.html) and the
-[Terms of Service](https://invoice2sheet.pedrovicente.pt/terms.html). Their source is in
+Read the [Privacy Policy](https://receipt2sheet.pedrovicente.pt/privacy.html) and the
+[Terms of Service](https://receipt2sheet.pedrovicente.pt/terms.html). Their source is in
 `composeApp/src/wasmJsMain/resources/`, and they are deployed with the web app. Use these URLs on
 the Google OAuth consent screen.
 A [demo video](docs/demo/invoice2sheet-demo.mp4) walks through the web app for OAuth reviewers.
@@ -20,7 +20,7 @@ To pass Google's brand verification, fill in the consent screen's Branding page 
 
 - **App name:** `Invoice2Sheet`. It must match the name on the homepage. Google rejects names that
   contain Google product names such as "Google Drive".
-- **Application home page:** `https://invoice2sheet.pedrovicente.pt/`. This is a public
+- **Application home page:** `https://receipt2sheet.pedrovicente.pt/`. This is a public
   landing page (`index.html`) that describes the app and why it needs Google data. The app itself
   is served at `app.html`, so the homepage isn't behind a sign-in screen.
 - **Privacy policy / Terms of service:** the two URLs above.
@@ -93,12 +93,12 @@ Fatura needs an OAuth client per platform in a Google Cloud project:
    upload into a folder you chose. It's a *restricted* scope, so add yourself as a test user while
    the app is in testing.
 3. Create the clients:
-   - **Android**: package `org.neteinstein.snap2sheet` plus the SHA-1 of the signing key. For debug
+   - **Android**: package `org.neteinstein.receipt2sheet` plus the SHA-1 of the signing key. For debug
      builds that's `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android`.
      No ID goes in the code, because Google matches the package and certificate.
-   - **iOS**: bundle ID `org.neteinstein.snap2sheet`.
+   - **iOS**: bundle ID `org.neteinstein.receipt2sheet`.
    - **Web application**: add the site's origins as *Authorized JavaScript origins*, e.g.
-     `http://localhost:8080` and `https://invoice2sheet.pedrovicente.pt`.
+     `http://localhost:8080` and `https://receipt2sheet.pedrovicente.pt`.
 4. Give the build the iOS and web client IDs. Each one is read from a Gradle property, then an
    environment variable, then the git-ignored `local.properties`:
 
@@ -135,7 +135,7 @@ Web:
 
 Pushes to `main` build the Kotlin/Wasm web target and publish it to Cloudflare Pages via
 [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml). The site is served at
-`https://invoice2sheet.pedrovicente.pt`.
+`https://receipt2sheet.pedrovicente.pt`.
 
 Set the `GOOGLE_WEB_CLIENT_ID` repository variable (Settings → Secrets and variables → Actions →
 Variables) to enable Google sign-in on the deployed site.
@@ -144,7 +144,10 @@ One-time Cloudflare setup:
 
 1. Create a Direct Upload Pages project in the Cloudflare dashboard (Workers & Pages → Create →
    Pages → Upload assets), or run `npx wrangler pages project create invoice2sheet --production-branch=main`.
-2. In the project's **Custom domains** tab, add `invoice2sheet.pedrovicente.pt`.
+2. In the project's **Custom domains** tab, add `receipt2sheet.pedrovicente.pt`. The old
+   `invoice2sheet.pedrovicente.pt` host stays attached to the project, and a Redirect Rule on the
+   `pedrovicente.pt` zone (Rules → Redirect Rules, "invoice2sheet to receipt2sheet") sends it to
+   the new host with a 301, keeping the path and query string.
 3. Create an API token with the **Cloudflare Pages: Edit** permission.
 4. Add the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. If the project
    isn't called `invoice2sheet`, set its name in the `CLOUDFLARE_PAGES_PROJECT` repository variable.
@@ -167,7 +170,7 @@ Every push to `main` (or a manual run) runs [`.github/workflows/release.yml`](.g
    track in the `PLAY_TRACK` variable (`alpha`, `beta`, `production`). Without the secret the step
    is skipped with a notice, not failed.
 
-The two flavors share the application id `org.neteinstein.snap2sheet`. The `github` flavor can
+The two flavors share the application id `org.neteinstein.receipt2sheet`. The `github` flavor can
 never be uploaded to Play: Gradle Play Publisher is enabled for `playstore` only. Play release notes
 live in `androidApp/src/playstore/play/release-notes/`.
 
@@ -186,7 +189,7 @@ add the **Play App Signing** key's SHA-1 from the Play Console too. Without it, 
 
 ### One-time Google Play setup
 
-1. Create the app in the Play Console (package `org.neteinstein.snap2sheet`) and enrol in Play App
+1. Create the app in the Play Console (package `org.neteinstein.receipt2sheet`) and enrol in Play App
    Signing. The keystore in `KEYSTORE_BASE64` is the **upload key**.
 2. **Upload the first bundle by hand.** The Play Developer API can only publish updates. Take the
    `.aab` from a GitHub Release and upload it to the internal track in the Play Console.
