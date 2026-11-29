@@ -75,8 +75,13 @@ jobs:
             echo "::error::KEYSTORE_BASE64 isn't valid base64. Re-create it with: base64 -i release.jks | tr -d '\\n' | pbcopy (README.md → Android releases)."
             exit 1
           fi
-          if ! keytool -list -keystore "$KEYSTORE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null; then
-            echo "::error::The decoded keystore didn't open with KEYSTORE_PASSWORD, or has no key named KEY_ALIAS."
+          # keytool's message says which secret is wrong ("password was incorrect" vs "Alias <…> does
+          # not exist"); it never prints the password. On an alias mismatch, the entry list shows the
+          # aliases the keystore does hold.
+          if ! out=$(keytool -list -keystore "$KEYSTORE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1); then
+            echo "$out"
+            keytool -list -keystore "$KEYSTORE" -storepass "$KEYSTORE_PASSWORD" 2>&1 | grep -iE "entry|alias|keystore type|error" || true
+            echo "::error::The decoded keystore didn't open with KEYSTORE_PASSWORD, or has no key named KEY_ALIAS (keytool's message above says which)."
             exit 1
           fi
           # The release certificate's SHA-1, for the Android OAuth client in Google Cloud.
