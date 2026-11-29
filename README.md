@@ -1,6 +1,28 @@
 <p align="center"><img src="docs/logo/logo.svg" alt="Invoice2Sheet logo" width="128"></p>
 
-# Invoice2Sheet
+<h1 align="center">Invoice2Sheet</h1>
+
+<p align="center">Scan the QR code on a Portuguese invoice. It becomes a row in your Google Sheet, with the photo filed in your Google Drive.</p>
+
+<p align="center">
+  <a href="https://receipt2sheet.pedrovicente.pt/"><img alt="Website" src="https://img.shields.io/badge/web-receipt2sheet.pedrovicente.pt-FF6A3D?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <img alt="Platforms: Android, iOS, Web" src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web-5B3BD6?style=for-the-badge">
+</p>
+<p align="center">
+  <a href="https://github.com/neteinstein/Invoice2Sheet/actions/workflows/pr-checks.yml"><img alt="PR Checks" src="https://img.shields.io/github/actions/workflow/status/neteinstein/Invoice2Sheet/pr-checks.yml?style=flat-square&label=PR%20checks"></a>
+  <a href="https://github.com/neteinstein/Invoice2Sheet/actions/workflows/deploy-web.yml"><img alt="Web deploy" src="https://img.shields.io/github/actions/workflow/status/neteinstein/Invoice2Sheet/deploy-web.yml?branch=main&style=flat-square&label=web%20deploy"></a>
+  <img alt="Kotlin 2.4.10" src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="Compose Multiplatform 1.11.1" src="https://img.shields.io/badge/Compose%20Multiplatform-1.11.1-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
+  <img alt="Kotlin/Wasm" src="https://img.shields.io/badge/Kotlin%2FWasm-web-654FF0?style=flat-square&logo=webassembly&logoColor=white">
+  <img alt="Min SDK 24" src="https://img.shields.io/badge/minSdk-24-3DDC84?style=flat-square&logo=android&logoColor=white">
+  <img alt="Google Sheets and Drive" src="https://img.shields.io/badge/Google-Sheets%20%2B%20Drive-34A853?style=flat-square&logo=googlesheets&logoColor=white">
+  <img alt="No backend" src="https://img.shields.io/badge/backend-none-12151B?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="docs/brag/brag.mp4"><img src="docs/brag/brag.gif" alt="Invoice2Sheet launch video: receipts pile up, the app scans one on Android, the same app runs on the web, and every receipt lands in Google Drive and a Google Sheet" width="800"></a>
+  <br><sub>For anyone who has to hand in receipts: expense reports, freelancers, small businesses. <a href="docs/brag/brag.mp4">Watch with sound (MP4, 25 s)</a>.</sub>
+</p>
 
 An app to snap a picture of an invoice and place it on Google Sheets.
 
