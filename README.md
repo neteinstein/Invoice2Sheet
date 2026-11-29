@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="docs/brag/brag.mp4"><img src="docs/brag/brag.gif" alt="Invoice2Sheet launch video: receipts pile up, the app scans one on Android, the same app runs on the web, and every receipt lands in Google Drive and a Google Sheet" width="800"></a>
-  <br><sub>For anyone who has to hand in receipts: expense reports, freelancers, small businesses. <a href="docs/brag/brag.mp4">Watch with sound (MP4, 25 s)</a> · <a href="docs/brag/brag-vertical.mp4">Vertical for Reels and Shorts</a>.
-  <br>Em português: <a href="docs/brag/brag-pt.mp4">vídeo (16:9)</a> · <a href="docs/brag/brag-vertical-pt.mp4">vertical para Reels e Shorts</a>.</sub>
+  <a href="docs/brag/brag-pt.mp4"><img src="docs/brag/brag-pt.gif" alt="Vídeo de apresentação: as faturas acumulam-se, a app lê uma no Android, a mesma app corre na web, e cada fatura fica no Google Drive e numa Google Sheet" width="800"></a>
+  <br><sub>Para quem tem de entregar faturas: relatórios de despesas, freelancers, pequenas empresas. <a href="docs/brag/brag-pt.mp4">Ver com som (MP4, 25 s)</a> · <a href="docs/brag/brag-vertical-pt.mp4">Vertical para Reels e Shorts</a>.
+  <br>In English: <a href="docs/brag/brag.mp4">video (16:9)</a> · <a href="docs/brag/brag-vertical.mp4">vertical for Reels and Shorts</a>.</sub>
 </p>
 
 An app to snap a picture of an invoice and place it on Google Sheets.

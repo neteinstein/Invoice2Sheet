@@ -53,7 +53,7 @@ Needs Node, ffmpeg, `uv` and the web build from `docs/demo/` (`node docs/demo/re
 3. `node docs/brag/render.mjs` renders `video.html` frame by frame. Every frame is a pure function
    of time (`render(t)`). It then muxes the frames with the music into `work/brag-raw.mp4`. Pass
    `--stills 3.2,8.1` to get stills only.
-4. Frame 0 of `brag.mp4` is the poster (`brag.jpg`, t = 24 s). `brag.gif` is the autoplay version
+4. Frame 0 of `brag.mp4` is the poster (`brag.jpg`, t = 24 s). `brag.gif` (English) and `brag-pt.gif` (Portuguese, the one the README shows) are the autoplay versions
    for the README, at 720 px and 10 fps.
 
 ## Vertical cut for Reels, TikTok and Shorts
