@@ -19,4 +19,4 @@ val isPortuguese: Boolean get() = appLanguage == AppLanguage.PT
 fun tr(en: String, pt: String): String = if (isPortuguese) pt else en
 
 /** The app's display name. */
-val appName: String = "Invoice2Sheet"
+val appName: String = "Receipt2Sheet"

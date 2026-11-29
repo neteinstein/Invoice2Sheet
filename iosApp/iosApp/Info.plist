@@ -5,6 +5,6 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Invoice2Sheet uses the camera to scan invoice QR codes and photograph invoices. Invoice photos are uploaded only to the Google Drive folder you choose.</string>
+	<string>Receipt2Sheet uses the camera to scan invoice QR codes and photograph invoices. Invoice photos are uploaded only to the Google Drive folder you choose.</string>
 </dict>
 </plist>
