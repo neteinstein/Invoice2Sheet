@@ -29,7 +29,7 @@ Test and release → App integrity); and an iOS client for bundle ID `org.netein
 To pass Google's brand verification, fill in the [Branding](https://console.cloud.google.com/auth/branding?project=allowed-portuguese-names)
 page like this:
 
-- **App name:** `Invoice2Sheet`. It must match the name on the homepage. Google rejects names that
+- **App name:** `Receipt2Sheet`. It must match the name on the homepage. Google rejects names that
   contain Google product names such as "Google Drive".
 - **Application home page:** `https://receipt2sheet.pedrovicente.pt/`. This is a public
   landing page (`index.html`) that describes the app and why it needs Google data. The app itself
