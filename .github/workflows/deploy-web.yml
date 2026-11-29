@@ -1,7 +1,7 @@
 name: Deploy web to Cloudflare Pages
 
 # Every push to main builds the Kotlin/Wasm site and publishes it to Cloudflare Pages, which serves
-# receipt2sheet.pedrovicente.pt. See README.md → Web deployment.
+# receipt2sheet.pedrovicente.pt. See TECH.md → Web deployment.
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       name: cloudflare-pages
       url: ${{ steps.deploy.outputs.deployment-url }}
     steps:
-      # Fail fast, before spending CI time, if the Cloudflare credentials aren't set up (README.md).
+      # Fail fast, before spending CI time, if the Cloudflare credentials aren't set up (TECH.md).
       - name: Validate required secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -32,7 +32,7 @@ jobs:
           [ -z "$CLOUDFLARE_API_TOKEN" ] && missing+=("CLOUDFLARE_API_TOKEN")
           [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && missing+=("CLOUDFLARE_ACCOUNT_ID")
           if [ ${#missing[@]} -ne 0 ]; then
-            echo "::error::Missing required Action secrets: ${missing[*]} (see README.md → Web deployment)"
+            echo "::error::Missing required Action secrets: ${missing[*]} (see TECH.md → Web deployment)"
             exit 1
           fi
 

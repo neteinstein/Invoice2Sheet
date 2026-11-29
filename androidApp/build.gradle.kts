@@ -42,7 +42,7 @@ android {
     }
 
     // Release signing comes from CI secrets (KEYSTORE_BASE64 decoded to KEYSTORE_FILE, plus
-    // KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD - see README.md → Android releases). Without them
+    // KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD - see TECH.md → Android releases). Without them
     // the release build falls back to debug signing so `assembleRelease` still works on any machine.
     val keystoreFile = System.getenv("KEYSTORE_FILE")
     signingConfigs {
