@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Invoice2Sheet · Digitalize faturas portuguesas para a sua folha de cálculo</title>
-    <meta name="description" content="O Invoice2Sheet lê o código QR fiscal das faturas portuguesas e guarda cada uma como uma linha numa folha de cálculo sua, com uma fotografia da fatura numa pasta à sua escolha.">
+    <title>Receipt2Sheet · Digitalize faturas portuguesas para a sua folha de cálculo</title>
+    <meta name="description" content="O Receipt2Sheet lê o código QR fiscal das faturas portuguesas e guarda cada uma como uma linha numa folha de cálculo sua, com uma fotografia da fatura numa pasta à sua escolha.">
     <script>
         // Portuguese is the default; English is chosen with ?lang=en or the toggle, and remembered.
         (function () {
@@ -51,8 +51,8 @@
         <button type="button" data-lang="en" lang="en">EN</button>
     </div>
     <section class="hero">
-        <img src="favicon.svg" alt="Invoice2Sheet">
-        <h1>Invoice2Sheet</h1>
+        <img src="favicon.svg" alt="Receipt2Sheet">
+        <h1>Receipt2Sheet</h1>
         <p class="tagline pt">Digitalize faturas portuguesas para a sua folha de cálculo, sem escrever nada.</p>
         <p class="tagline en" lang="en">Scan Portuguese invoices into your own spreadsheet, no typing required.</p>
         <a class="cta" href="app.html"><span class="pt">Abrir a aplicação web</span><span class="en" lang="en">Open the web app</span></a>
@@ -60,8 +60,8 @@
         <p class="small en" lang="en">Free and open source. You only sign in inside the app.</p>
     </section>
 
-    <h2 class="pt">O que faz o Invoice2Sheet</h2>
-    <h2 class="en" lang="en">What Invoice2Sheet does</h2>
+    <h2 class="pt">O que faz o Receipt2Sheet</h2>
+    <h2 class="en" lang="en">What Receipt2Sheet does</h2>
     <video class="demo" controls muted playsinline preload="metadata" poster="demo-poster.jpg"
            width="1280" height="720"
            aria-label="Demonstração: ligar uma conta Google, escolher uma folha de cálculo e uma pasta do Drive, depois ler uma fatura, verificar os dados e guardá-la como uma nova linha.">
@@ -70,12 +70,12 @@
         <a href="demo.mp4">Ver o vídeo de demonstração / Watch the demo video</a>
     </video>
     <p class="pt">Todas as faturas portuguesas têm um código QR fiscal (Portaria n.º 195/2020) com o NIF do
-        vendedor e do comprador, a data, o ATCUD, o IVA e o total. O Invoice2Sheet lê esse código com a
+        vendedor e do comprador, a data, o ATCUD, o IVA e o total. O Receipt2Sheet lê esse código com a
         câmara, deixa-o rever os dados e guarda a fatura como uma linha numa folha de cálculo do Google
         Sheets à sua escolha. Uma fotografia da fatura completa vai para uma pasta do Google Drive à sua
         escolha, e a linha tem uma ligação para ela.</p>
     <p class="en" lang="en">Every Portuguese invoice carries a fiscal QR code (Portaria n.º 195/2020) with the seller's and
-        buyer's NIF, the date, the ATCUD, VAT and the total. Invoice2Sheet reads that code with your camera,
+        buyer's NIF, the date, the ATCUD, VAT and the total. Receipt2Sheet reads that code with your camera,
         lets you review the details, and saves the invoice as a row in a Google Sheets spreadsheet you
         choose. A photo of the whole invoice goes into a Google Drive folder you choose, and the row
         links to it.</p>
@@ -107,8 +107,8 @@
             row is appended in the background.</li>
     </ol>
 
-    <h2 class="pt">Porque é que o Invoice2Sheet pede acesso à sua conta Google</h2>
-    <p class="pt">O Invoice2Sheet não tem servidor próprio. As suas faturas vão diretamente do seu
+    <h2 class="pt">Porque é que o Receipt2Sheet pede acesso à sua conta Google</h2>
+    <p class="pt">O Receipt2Sheet não tem servidor próprio. As suas faturas vão diretamente do seu
         dispositivo para a sua conta Google, e nada é enviado ao programador. Quando inicia sessão, pede
         acesso a:</p>
     <ul class="pt">
@@ -121,7 +121,7 @@
         <li><strong>O seu nome, endereço de email e fotografia de perfil</strong>, para mostrar que conta
             está ligada.</li>
     </ul>
-    <p class="pt">O Invoice2Sheet só lê ou altera os seus dados quando age na aplicação. Não usa os seus
+    <p class="pt">O Receipt2Sheet só lê ou altera os seus dados quando age na aplicação. Não usa os seus
         dados para publicidade, não os vende nem partilha e não os usa para treinar modelos de IA. A
         utilização de informações recebidas das APIs Google cumpre a
         <a href="https://developers.google.com/terms/api-services-user-data-policy" lang="en">Google API
@@ -129,8 +129,8 @@
         os detalhes na
         <a href="https://receipt2sheet.pedrovicente.pt/privacy.html">Política de Privacidade</a>
         (em inglês).</p>
-    <h2 class="en" lang="en">Why Invoice2Sheet asks for access to your Google account</h2>
-    <p class="en" lang="en">Invoice2Sheet has no server of its own. Your invoices go straight from your device to your own
+    <h2 class="en" lang="en">Why Receipt2Sheet asks for access to your Google account</h2>
+    <p class="en" lang="en">Receipt2Sheet has no server of its own. Your invoices go straight from your device to your own
         Google account, and nothing is sent to the developer. When you sign in, it asks for:</p>
     <ul class="en" lang="en">
         <li><strong>Google Sheets</strong>, to check the spreadsheet you picked for duplicate invoices,
@@ -141,7 +141,7 @@
         <li><strong>Your name, email address and profile picture</strong>, to show which account is
             connected.</li>
     </ul>
-    <p class="en" lang="en">Invoice2Sheet only reads or changes your data when you act in the app. It doesn't use your data for
+    <p class="en" lang="en">Receipt2Sheet only reads or changes your data when you act in the app. It doesn't use your data for
         advertising, doesn't sell or share it, and doesn't use it to train AI models. Its use of
         information received from Google APIs adheres to the
         <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
@@ -149,10 +149,10 @@
         <a href="https://receipt2sheet.pedrovicente.pt/privacy.html">Privacy Policy</a>.</p>
 
     <h2 class="pt">Quem a faz</h2>
-    <p class="pt">O Invoice2Sheet é uma aplicação independente e de código aberto feita por Pedro Vicente
+    <p class="pt">O Receipt2Sheet é uma aplicação independente e de código aberto feita por Pedro Vicente
         (<a href="https://www.pedrovicente.pt">pedrovicente.pt</a>). Não é feita nem apoiada pela Google.</p>
     <h2 class="en" lang="en">Who makes it</h2>
-    <p class="en" lang="en">Invoice2Sheet is an independent, open-source app made by Pedro Vicente
+    <p class="en" lang="en">Receipt2Sheet is an independent, open-source app made by Pedro Vicente
         (<a href="https://www.pedrovicente.pt">pedrovicente.pt</a>). It isn't made or endorsed by Google.</p>
 
     <footer>
@@ -165,13 +165,13 @@
     (function () {
         var meta = {
             pt: {
-                title: "Invoice2Sheet · Digitalize faturas portuguesas para a sua folha de cálculo",
-                description: "O Invoice2Sheet lê o código QR fiscal das faturas portuguesas e guarda cada uma como uma linha numa folha de cálculo sua, com uma fotografia da fatura numa pasta à sua escolha.",
+                title: "Receipt2Sheet · Digitalize faturas portuguesas para a sua folha de cálculo",
+                description: "O Receipt2Sheet lê o código QR fiscal das faturas portuguesas e guarda cada uma como uma linha numa folha de cálculo sua, com uma fotografia da fatura numa pasta à sua escolha.",
                 video: "Demonstração: ligar uma conta Google, escolher uma folha de cálculo e uma pasta do Drive, depois ler uma fatura, verificar os dados e guardá-la como uma nova linha."
             },
             en: {
-                title: "Invoice2Sheet · Scan Portuguese invoices into your own spreadsheet",
-                description: "Invoice2Sheet scans the fiscal QR code on Portuguese invoices and saves each one as a row in a spreadsheet you own, with a photo of the invoice in a folder you choose.",
+                title: "Receipt2Sheet · Scan Portuguese invoices into your own spreadsheet",
+                description: "Receipt2Sheet scans the fiscal QR code on Portuguese invoices and saves each one as a row in a spreadsheet you own, with a photo of the invoice in a folder you choose.",
                 video: "Demo: connecting a Google account, choosing a spreadsheet and a Drive folder, then scanning an invoice, checking its details and saving it as a new row."
             }
         };
