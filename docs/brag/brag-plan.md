@@ -55,3 +55,36 @@ Needs Node, ffmpeg, `uv` and the web build from `docs/demo/` (`node docs/demo/re
    `--stills 3.2,8.1` to get stills only.
 4. Frame 0 of `brag.mp4` is the poster (`brag.jpg`, t = 24 s). `brag.gif` is the autoplay version
    for the README, at 720 px and 10 fps.
+
+## Vertical cut for Reels, TikTok and Shorts
+
+`video-vertical.html` is the same story, timeline and music at 1080×1920. Render it with
+`node docs/brag/render.mjs --vertical`. The output is `brag-vertical.mp4`, with `brag-vertical.jpg`
+as its poster and frame 0.
+
+- Everything meant to be read stays between y 250 and 1536, and out of the right 140 px below
+  y 960, where those apps draw the username, caption and buttons.
+- The hook and the outro wrap onto more lines at a bigger size. On the Android scene the step list
+  becomes one chip under the headline (1 Scan, 2 Snap, 3 Save, then a green tick).
+- On the web scene the browser sits under the caption and the phone overlaps its lower left.
+- On the Drive scene the folder sits above the sheet, and the wire runs down the left edge from the
+  photo to its row.
+
+## Portuguese versions
+
+`brag-pt.mp4` and `brag-vertical-pt.mp4` use the same timeline and music, with Portuguese copy and
+the app's Portuguese screens (`assets-pt/`, captured with the app in its default language). Both
+pages take `?lang=pt`, and `render.mjs --pt` renders them. The share copy is in
+`share-copy-pt.txt`.
+
+| Scene | Portuguese copy |
+|-------|-----------------|
+| Hook | "Relatório de despesas até sexta." / "Faturas: algures por aí." |
+| Reveal | "Digitalize o QR. Vai direto para o Google Sheets." |
+| Android | "Digitalize o QR de qualquer fatura portuguesa." 1 Digitalize o QR, 2 Fotografe a fatura, 3 Guarde, e já está |
+| Web | "A mesma app na web." |
+| Drive | "Cada fatura arquivada. Cada linha ligada." / "Fotos com data, loja e número. Um separador por mês." |
+| Outro | "Relatório de despesas? Já está." / "Para trabalhadores e freelancers que guardam faturas." |
+
+The web app's camera overlay ("Looking for a QR code…") comes from `fatura-bridge.js` and isn't
+translated yet, so it shows in English on the Portuguese scanner screens too.
