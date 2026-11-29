@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "org.neteinstein.snap2sheet"
+    namespace = "org.neteinstein.receipt2sheet"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.neteinstein.snap2sheet"
+        applicationId = "org.neteinstein.receipt2sheet"
         minSdk = 24
         targetSdk = 36
         // .github/workflows/release.yml sets these from the Actions run number, so every release gets a
@@ -42,7 +42,7 @@ android {
     }
 
     // Release signing comes from CI secrets (KEYSTORE_BASE64 decoded to KEYSTORE_FILE, plus
-    // KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD - see README.md → Android releases). Without them
+    // KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD - see TECH.md → Android releases). Without them
     // the release build falls back to debug signing so `assembleRelease` still works on any machine.
     val keystoreFile = System.getenv("KEYSTORE_FILE")
     signingConfigs {

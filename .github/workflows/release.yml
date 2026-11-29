@@ -4,7 +4,7 @@ name: Release
 # - "github": the APK published as a GitHub Release tagged v1.0.<run number>, with R8's mapping file.
 # - "playstore": the app bundle, attached to that Release and uploaded to the Play Console's internal
 #   track when ANDROID_PUBLISHER_CREDENTIALS is set.
-# See README.md → Android releases.
+# See TECH.md → Android releases.
 on:
   push:
     branches: [main]
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Fail fast, before spending CI time, if the signing secrets aren't set up (README.md).
+      # Fail fast, before spending CI time, if the signing secrets aren't set up (TECH.md).
       - name: Validate required secrets
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -43,7 +43,7 @@ jobs:
           [ -z "$KEY_ALIAS" ] && missing+=("KEY_ALIAS")
           [ -z "$KEY_PASSWORD" ] && missing+=("KEY_PASSWORD")
           if [ ${#missing[@]} -ne 0 ]; then
-            echo "::error::Missing required Action secrets: ${missing[*]} (see README.md → Android releases)"
+            echo "::error::Missing required Action secrets: ${missing[*]} (see TECH.md → Android releases)"
             exit 1
           fi
 
@@ -146,7 +146,7 @@ jobs:
 
       # Play Console upload (internal track unless the PLAY_TRACK variable says otherwise). Skipped,
       # not failed, until the service-account key is set: the GitHub Release above is already out.
-      # The first bundle for a new app must be uploaded by hand in the Play Console (README.md).
+      # The first bundle for a new app must be uploaded by hand in the Play Console (TECH.md).
       - name: Publish to Google Play
         id: publish_play
         if: steps.play_creds.outputs.has_credentials == 'true'
@@ -167,8 +167,8 @@ jobs:
       - name: Google Play publish failure hint
         if: failure() && steps.publish_play.outcome == 'failure'
         run: |
-          echo "::error::publishPlaystoreReleaseBundle failed. If it was a 403/PERMISSION_DENIED from androidpublisher.googleapis.com, check the service account's app access and permissions in the Play Console, that the first bundle was uploaded by hand, and that the Google Play Android Developer API is enabled (README.md → Android releases). The GitHub Release above is already published."
+          echo "::error::publishPlaystoreReleaseBundle failed. If it was a 403/PERMISSION_DENIED from androidpublisher.googleapis.com, check the service account's app access and permissions in the Play Console, that the first bundle was uploaded by hand, and that the Google Play Android Developer API is enabled (TECH.md → Android releases). The GitHub Release above is already published."
 
       - name: Skip Google Play publish
         if: steps.play_creds.outputs.has_credentials != 'true'
-        run: echo "::notice::ANDROID_PUBLISHER_CREDENTIALS is not set - skipped the Google Play upload (see README.md → Android releases)."
+        run: echo "::notice::ANDROID_PUBLISHER_CREDENTIALS is not set - skipped the Google Play upload (see TECH.md → Android releases)."
