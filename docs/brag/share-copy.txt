@@ -1,0 +1,1 @@
+Expense report due and the receipts are somewhere in your bag? Invoice2Sheet reads the QR code on any Portuguese invoice, files the photo in your Google Drive and adds the row to your Google Sheet, on Android and the web. receipt2sheet.pedrovicente.pt
