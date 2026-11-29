@@ -3,13 +3,28 @@ package org.neteinstein.snap2sheet
 import kotlinx.datetime.LocalDate
 import org.neteinstein.snap2sheet.domain.qr.AtQrCodeParser
 import org.neteinstein.snap2sheet.domain.qr.QrParseResult
+import org.neteinstein.snap2sheet.platform.AppLanguage
+import org.neteinstein.snap2sheet.platform.appLanguage
 import org.neteinstein.snap2sheet.testing.SAMPLE_QR
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class AtQrCodeParserTest {
+
+    // The warnings are localised and the app defaults to Portuguese; assert on the English text.
+    @BeforeTest
+    fun useEnglish() {
+        appLanguage = AppLanguage.EN
+    }
+
+    @AfterTest
+    fun restoreDefaultLanguage() {
+        appLanguage = AppLanguage.PT
+    }
 
     private fun parseOk(payload: String) = assertIs<QrParseResult.Success>(AtQrCodeParser.parse(payload))
 
