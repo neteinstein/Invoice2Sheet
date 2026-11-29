@@ -9,8 +9,8 @@
   <img alt="Platforms: Android, iOS, Web" src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web-5B3BD6?style=for-the-badge">
 </p>
 <p align="center">
-  <a href="https://github.com/neteinstein/Invoice2Sheet/actions/workflows/pr-checks.yml"><img alt="PR Checks" src="https://img.shields.io/github/actions/workflow/status/neteinstein/Invoice2Sheet/pr-checks.yml?style=flat-square&label=PR%20checks"></a>
-  <a href="https://github.com/neteinstein/Invoice2Sheet/actions/workflows/deploy-web.yml"><img alt="Web deploy" src="https://img.shields.io/github/actions/workflow/status/neteinstein/Invoice2Sheet/deploy-web.yml?branch=main&style=flat-square&label=web%20deploy"></a>
+  <a href="https://github.com/neteinstein/Receipt2Sheet/actions/workflows/pr-checks.yml"><img alt="PR Checks" src="https://img.shields.io/github/actions/workflow/status/neteinstein/Receipt2Sheet/pr-checks.yml?style=flat-square&label=PR%20checks"></a>
+  <a href="https://github.com/neteinstein/Receipt2Sheet/actions/workflows/deploy-web.yml"><img alt="Web deploy" src="https://img.shields.io/github/actions/workflow/status/neteinstein/Receipt2Sheet/deploy-web.yml?branch=main&style=flat-square&label=web%20deploy"></a>
   <img alt="Kotlin 2.4.10" src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
   <img alt="Compose Multiplatform 1.11.1" src="https://img.shields.io/badge/Compose%20Multiplatform-1.11.1-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
   <img alt="Kotlin/Wasm" src="https://img.shields.io/badge/Kotlin%2FWasm-web-654FF0?style=flat-square&logo=webassembly&logoColor=white">
