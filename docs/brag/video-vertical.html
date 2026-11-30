@@ -1,0 +1,366 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Receipt2Sheet launch video (vertical)</title>
+<!-- The 1080×1920 cut of video.html for Reels, TikTok and Shorts, on the same timeline and music.
+     Everything meant to be read stays between y 250 and 1536, and out of the right 140 px below y 960,
+     where those apps draw their own captions and buttons. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+  :root { --violet: #5B3BD6; --orange: #FF6A3D; --ink: #0E0B24; --paper: #fbfaf6; --muted: #A9A3C9; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink);
+           font-family: 'Manrope', sans-serif; color: #fff; }
+  .abs { position: absolute; }
+  .scene { position: absolute; inset: 0; display: none; }
+  #bg { position: absolute; inset: -200px; }
+  h1, h2 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.02em; }
+  .center { left: 60px; right: 60px; text-align: center; }
+
+  .receipt { position: absolute; width: 230px; height: 318px; background: var(--paper); border-radius: 4px 4px 0 0;
+             box-shadow: 0 14px 30px rgba(0,0,0,.45); padding: 24px 22px; }
+  .receipt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+                    background: linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0/12px 10px,
+                                linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0/12px 10px; }
+  .receipt i { display: block; height: 10px; border-radius: 5px; background: #d9d4c8; margin-bottom: 12px; }
+  .receipt i.h { height: 15px; width: 70%; margin: 0 auto 20px; background: #bdb6a6; }
+  .receipt b { display: block; width: 68px; height: 68px; margin: 18px auto 0;
+               background: repeating-conic-gradient(#2a2a2a 0 25%, #fbfaf6 0 50%) 0 0/15px 15px; opacity: .85; }
+  .receipt.photo { padding: 0; overflow: hidden; }
+  .receipt.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hook { z-index: 5; font-size: 104px; line-height: 1.02; font-weight: 700; text-shadow: 0 8px 40px rgba(14,11,36,.9); }
+
+  .wordmark { font-size: 124px; font-weight: 700; }
+  .tagline { font-size: 54px; line-height: 1.2; font-weight: 600; color: #E4DEFF; }
+  .tagline em, .headline em, .caption em { font-style: normal; color: var(--orange); }
+
+  .phone { position: absolute; width: 424px; height: 852px; border-radius: 56px; background: #07070b; padding: 12px; transform-origin: 0 0;
+           box-shadow: 0 0 0 2px #2c2f3a, 0 40px 90px rgba(0,0,0,.6), 0 0 120px rgba(91,59,214,.35); }
+  .phone .screen { position: relative; width: 400px; height: 828px; border-radius: 44px; overflow: hidden; background: #fff; }
+  .phone .status { position: absolute; top: 0; left: 0; right: 0; height: 28px; background: #fff; z-index: 3; display: flex;
+                   align-items: center; justify-content: space-between; padding: 0 26px; font: 600 14px 'Manrope'; color: #12151B; }
+  .phone .status .hole { position: absolute; left: 50%; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #07070b; }
+  .phone .status .icons { display: flex; gap: 6px; align-items: center; }
+  .phone .shots { position: absolute; top: 28px; left: 0; width: 400px; height: 800px; overflow: hidden; }
+  .phone .shots img, .browser .shots img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .phone .pill { position: absolute; bottom: 7px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: rgba(18,21,27,.55); z-index: 4; }
+  .ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: rgba(46,90,172,.35); z-index: 5; }
+  .flash { position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 6px #3FBF8A; border-radius: 44px; }
+
+  .browser { position: absolute; width: 1100px; height: 744px; border-radius: 16px; overflow: hidden; background: #fff; transform-origin: 0 0;
+             box-shadow: 0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+  .browser .chrome { height: 44px; background: #E9EAF0; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .browser .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .browser .url { margin-left: 18px; flex: 1; height: 28px; border-radius: 14px; background: #fff; color: #5B6472;
+                  font: 500 15px 'Manrope'; display: flex; align-items: center; padding-left: 16px; }
+  .browser .shots { position: relative; height: 700px; }
+  .cursor { position: absolute; width: 30px; z-index: 9; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+
+  .kicker { display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 30px; background: rgba(255,255,255,.1);
+            font: 800 22px 'Manrope'; letter-spacing: .14em; text-transform: uppercase; color: #E4DEFF; }
+  .kicker s { width: 11px; height: 11px; border-radius: 50%; background: #3DDC84; text-decoration: none; display: inline-block; }
+  .headline { font-size: 78px; line-height: 1.04; font-weight: 700; margin-top: 22px; }
+  .stepchip { position: absolute; display: inline-flex; align-items: center; gap: 16px; padding: 12px 26px 12px 12px; border-radius: 40px;
+              background: rgba(255,255,255,.1); font: 700 32px 'Manrope'; white-space: nowrap; }
+  .stepchip .n { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 700 24px 'Space Grotesk'; background: var(--orange); }
+  .stepchip.done .n { background: #1F8A5F; }
+
+  .caption { font-size: 84px; line-height: 1.05; font-weight: 700; }
+  .sub { font: 600 34px/1.35 'Manrope'; color: var(--muted); }
+
+  .panel { position: absolute; background: #fff; border-radius: 22px; color: #12151B; overflow: hidden;
+           box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .panel .top { padding: 20px 26px 12px; }
+  .panel .app { font: 700 15px 'Manrope'; color: #5B6472; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .panel .title { font: 700 28px 'Space Grotesk'; margin-top: 6px; }
+  .panel .title span { color: #8B93A1; font-weight: 500; }
+  .files .head, .files .row { display: grid; grid-template-columns: 50px 1fr 76px; align-items: center; padding: 0 26px; }
+  .files .head { height: 36px; border-top: 1px solid #E4E7ED; border-bottom: 1px solid #E4E7ED; font: 700 14px 'Manrope'; color: #5B6472; }
+  .files .row { height: 42px; border-bottom: 1px solid #EEF0F3; }
+  .files .thumb { width: 28px; height: 36px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #d6d9e0; }
+  .files .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .files .name { font: 400 16px 'Space Mono'; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .files .date { font: 600 15px 'Manrope'; color: #5B6472; text-align: right; }
+  .sheet table { border-collapse: collapse; width: 100%; font: 500 17px 'Manrope'; table-layout: fixed; }
+  .sheet th, .sheet td { border: 1px solid #E2E4EA; height: 36px; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet .letters th { height: 28px; background: #F3F4F6; color: #5B6472; font: 600 13px 'Manrope'; text-align: center; }
+  .sheet .hdr td { font-weight: 800; background: #F8F9FB; }
+  .sheet td.num { text-align: right; font-family: 'Space Mono'; font-size: 16px; }
+  .sheet td.rn, .sheet th.rn { background: #F3F4F6; color: #5B6472; text-align: center; font: 600 13px 'Manrope'; padding: 0; }
+  .sheet .link { color: #2E5AAC; text-decoration: underline; font-family: 'Space Mono'; font-size: 14px; }
+  .sheet .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: #F3F4F6; border-top: 1px solid #E2E4EA;
+                 display: flex; align-items: stretch; padding-left: 16px; gap: 4px; }
+  .sheet .tab { display: flex; align-items: center; padding: 0 20px; font: 700 16px 'Manrope'; color: #5B6472; }
+  .sheet .tab.on { background: #fff; color: #2E5AAC; box-shadow: inset 0 -3px 0 #2E5AAC; }
+  .glow { box-shadow: 0 0 0 3px var(--orange) inset; background: #FFF1EC !important; }
+  #wire { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+
+  .url { display: inline-flex; padding: 18px 36px; border-radius: 40px; background: var(--orange); color: #fff; font: 800 36px 'Manrope'; }
+  .plat { display: inline-flex; gap: 16px; }
+  .plat span { padding: 12px 28px; border-radius: 30px; border: 2px solid rgba(255,255,255,.25); font: 700 28px 'Manrope'; color: #E4DEFF; }
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+
+  <div class="scene" id="s12">
+    <div id="pile"></div>
+    <h1 class="hook abs center" id="hook1" style="top:300px">Expense report due Friday.</h1>
+    <h1 class="hook abs center" id="hook2" style="top:540px;color:var(--orange)">Receipts: somewhere.</h1>
+    <img id="logo" src="assets/logo.svg" style="position:absolute;width:280px;height:280px;left:400px;top:460px">
+    <h1 class="wordmark abs center" id="wordmark" style="top:800px">Receipt2Sheet</h1>
+    <div class="tagline abs center" id="tagline" style="top:970px">Scan the QR.<br>It lands in <em>Google Sheets</em>.</div>
+  </div>
+
+  <div class="scene" id="s34">
+    <div class="abs" id="androidCopy" style="top:270px;left:80px;right:80px">
+      <div class="kicker"><s></s>Android</div>
+      <h2 class="headline">Scan the QR on any <em>Portuguese invoice</em>.</h2>
+    </div>
+    <div class="stepchip" id="chip"><div class="n" id="chipN">1</div><span id="chipT">Scan the QR code</span></div>
+    <h2 class="caption abs center" id="webCap" style="top:290px">Same app on<br>the <em>web</em>.</h2>
+    <div class="browser" id="browser">
+      <div class="chrome"><div class="dot" style="background:#FF5F57"></div><div class="dot" style="background:#FEBC2E"></div><div class="dot" style="background:#28C840"></div>
+        <div class="url">receipt2sheet.pedrovicente.pt/app.html</div></div>
+      <div class="shots"><img id="wh" src="assets/web-home.png"><img id="wl" src="assets/web-hist.png"></div>
+      <div class="ripple" id="wripple"></div>
+      <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15.5 L11.5 22.5 L14.5 21 L11 14 L18 14 Z" fill="#12151B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="status"><span>10:42</span><div class="hole"></div>
+          <div class="icons"><svg width="17" height="13" viewBox="0 0 17 13"><path d="M8.5 13 L0 3.5 A12 12 0 0 1 17 3.5 Z" fill="#12151B"/></svg>
+            <svg width="24" height="13" viewBox="0 0 24 13"><rect x=".5" y=".5" width="20" height="12" rx="3" fill="none" stroke="#12151B"/><rect x="2.5" y="2.5" width="14" height="8" rx="1.5" fill="#12151B"/><rect x="21.5" y="4" width="2" height="5" rx="1" fill="#12151B"/></svg></div></div>
+        <div class="shots" id="pshots"></div>
+        <div class="flash" id="flash"></div>
+        <div class="ripple" id="pripple"></div>
+        <div class="pill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene" id="s5">
+    <h2 class="caption abs center" style="top:260px" id="dcap">Every receipt <em>filed</em>.<br>Every row <em>linked</em>.</h2>
+    <div class="sub abs center" style="top:455px" id="dsub">Photos named by date, shop and number.<br>One tab per month.</div>
+    <div class="panel files" id="drive" style="left:80px;top:590px;width:850px;height:442px">
+      <div class="top"><div class="app"><svg width="20" height="18" viewBox="0 0 22 20"><path d="M1 3 a2 2 0 0 1 2-2 h5 l2 2 h9 a2 2 0 0 1 2 2 v12 a2 2 0 0 1 -2 2 h-16 a2 2 0 0 1 -2-2 z" fill="#5B6472"/></svg>Google Drive</div>
+        <div class="title">My Drive <span>›</span> Faturas</div></div>
+      <div class="head"><div></div><div>Name</div><div style="text-align:right">Added</div></div>
+      <div id="fileRows"></div>
+    </div>
+    <div class="panel sheet" id="sheet" style="left:80px;top:1048px;width:850px;height:458px">
+      <div class="top"><div class="app"><svg width="16" height="20" viewBox="0 0 18 22"><path d="M0 2 a2 2 0 0 1 2-2 h9 l7 7 v13 a2 2 0 0 1 -2 2 h-14 a2 2 0 0 1 -2-2 z" fill="#1F8A5F"/><rect x="4" y="10" width="10" height="8" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M4 14 h10 M9 10 v8" stroke="#fff" stroke-width="1.5"/></svg>Google Sheets</div>
+        <div class="title">Despesas 2026</div></div>
+      <table>
+        <colgroup><col style="width:40px"><col style="width:128px"><col style="width:220px"><col style="width:96px"><col></colgroup>
+        <tr class="letters"><th class="rn"></th><th>A</th><th>B</th><th>J</th><th>K</th></tr>
+        <tr class="hdr"><td class="rn">1</td><td>Data</td><td>Fornecedor</td><td style="text-align:right">Total</td><td>Comprovativo</td></tr>
+        <tbody id="sheetRows"></tbody>
+      </table>
+      <div class="tabs"><div class="tab">2026-09</div><div class="tab">2026-10</div><div class="tab on">2026-11</div></div>
+    </div>
+    <svg id="wire" viewBox="0 0 1080 1920"><path id="wirePath" fill="none" stroke="#FF6A3D" stroke-width="5" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="scene" id="s6">
+    <img id="logo2" src="assets/logo.svg" style="position:absolute;width:210px;height:210px;left:435px;top:400px">
+    <h1 class="abs center" id="out1" style="top:680px;font-size:100px;line-height:1.02;font-weight:700">Your expense report, <span style="color:var(--orange)">already done.</span></h1>
+    <div class="sub abs center" id="out2" style="top:1010px;font-size:40px;color:#E4DEFF">For employees and freelancers<br>who keep receipts.</div>
+    <div class="abs center" id="out3" style="top:1180px"><div class="url">receipt2sheet.pedrovicente.pt</div></div>
+    <div class="abs center" id="out4" style="top:1320px"><div class="plat"><span>Android</span><span>Web</span></div></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const inOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const outBack = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const inCubic = (x) => x * x * x;
+function css(el, o) { for (const k in o) el.style[k] = o[k]; }
+
+// ?lang=pt swaps in the Portuguese copy and the app's Portuguese screens (assets-pt/).
+const PT = new URLSearchParams(location.search).get('lang') === 'pt';
+const SHOTS = PT ? 'assets-pt/' : 'assets/';
+const MONTH = PT ? 'nov' : 'Nov';
+if (PT) {
+  document.documentElement.lang = 'pt-PT';
+  const T = {
+  "#hook1": "Relatório de despesas até sexta.",
+  "#hook2": "Faturas: algures por aí.",
+  ".headline": "Digitalize o QR de qualquer <em>fatura portuguesa</em>.",
+  "#drive .title": "O meu disco <span>›</span> Faturas",
+  "#drive .head": "<div></div><div>Nome</div><div style=\"text-align:right\">Adicionada</div>",
+  "#tagline": "Digitalize o QR.<br>Vai direto para o <em>Google Sheets</em>.",
+  "#webCap": "A mesma app<br>na <em>web</em>.",
+  "#dcap": "Cada fatura <em>arquivada</em>.<br>Cada linha <em>ligada</em>.",
+  "#dsub": "Fotos com data, loja e número.<br>Um separador por mês.",
+  "#out1": "Relatório de despesas? <span style=\"color:var(--orange)\">Já está.</span>",
+  "#out2": "Para trabalhadores e freelancers<br>que guardam faturas."
+};
+  for (const [sel, html] of Object.entries(T)) document.querySelector(sel).innerHTML = html;
+  $('wh').src = SHOTS + 'web-home.png'; $('wl').src = SHOTS + 'web-hist.png';
+}
+function inOutEl(el, t, a, b, { d = .35, e = .25, dy = 30, extra = '' } = {}) {
+  const pi = outCubic(prog(t, a, a + d)), po = inCubic(prog(t, b - e, b));
+  css(el, { opacity: pi * (1 - po), transform: `translateY(${(1 - pi) * dy - po * dy}px) ${extra}` });
+}
+
+// Receipts land on 16th notes (i/8 s) and pile up in the lower middle.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const receipts = [];
+for (let i = 0; i < 18; i++) {
+  const el = document.createElement('div');
+  const photo = i % 6 === 2;
+  el.className = 'receipt' + (photo ? ' photo' : '');
+  el.innerHTML = photo ? '<img src="assets/invoice.jpg">' :
+    '<i class="h"></i>' + Array.from({ length: 6 }, () => `<i style="width:${55 + rnd() * 45}%"></i>`).join('') + '<b></b>';
+  $('pile').appendChild(el);
+  receipts.push({ el, x: -40 + (i * 67 + rnd() * 120) % 900, y: 880 + rnd() * 520, r: -40 + rnd() * 80, t0: i * 0.125, s: .95 + rnd() * .3 });
+}
+
+const SCREENS = [['s1', 6.5], ['s4', 7.25], ['s5', 7.62], ['p5', 8.0], ['r2', 9.0], ['v3', 10.5], ['h1', 12.0]];
+const SLIDE = new Set(['p5', 'r2', 'v3']);
+for (const [s] of SCREENS) { const img = document.createElement('img'); img.src = `${SHOTS}${s}.png`; img.id = 'ph-' + s; $('pshots').appendChild(img); }
+const STEPS = PT ? [['1', 'Digitalize o QR'], ['2', 'Fotografe a fatura'], ['3', 'Guarde, e já está']]
+  : [['1', 'Scan the QR code'], ['2', 'Snap the receipt'], ['3', 'Save, done']];
+
+const ROWS = [
+  ['2026-11-12', 'Café Aurora', 'FS 2026-15520', '9.10'],
+  ['2026-11-18', 'Combustíveis Sol', 'FS 2026-77812', '64.00'],
+  ['2026-11-20', 'Papelaria Moderna', 'FS 2026-2210', '27.50'],
+  ['2026-11-24', 'Táxis Alfama', 'FR 2026-0431', '14.50'],
+  ['2026-11-26', 'Restaurante O Farol', 'FS 2026-09312', '42.26'],
+  ['2026-11-27', 'Hotel Ribeira', 'FR 2026-1187', '86.18'],
+  ['2026-11-28', 'Padaria Central', 'FS 2026-004821', '18.45'],
+];
+const fileEls = [], rowEls = [];
+ROWS.forEach(([d, m, n, tot], i) => {
+  const f = document.createElement('div'); f.className = 'row';
+  f.innerHTML = `<div class="thumb"><img src="assets/invoice.jpg"></div><div class="name">${d} ${m} ${n}.jpg</div><div class="date">${+d.slice(8)} ${MONTH}</div>`;
+  $('fileRows').appendChild(f); fileEls.push(f);
+  const r = document.createElement('tr');
+  r.innerHTML = `<td class="rn">${i + 2}</td><td>${d}</td><td>${m}</td><td class="num">${tot}</td><td><span class="link">${d} ${m}…</span></td>`;
+  $('sheetRows').appendChild(r); rowEls.push(r);
+});
+
+function render(t) {
+  const g = t * 0.6;
+  $('bg').style.background = `radial-gradient(800px 900px at ${450 + Math.sin(g) * 140}px ${700 + Math.cos(g * .8) * 160}px, rgba(91,59,214,.55), transparent 70%),
+    radial-gradient(700px 700px at ${800 + Math.cos(g * .7) * 120}px ${1600 + Math.sin(g) * 90}px, rgba(255,106,61,.16), transparent 70%), #0E0B24`;
+  const show = (id, a, b) => { $(id).style.display = t >= a && t < b ? 'block' : 'none'; return t >= a && t < b; };
+
+  // ---- 1 + 2: hook, then the pile is pulled into the logo on the drop ----
+  if (show('s12', 0, 6.5)) {
+    // The second hook line sits under the first, however many lines that wraps to.
+    $('hook2').style.top = ($('hook1').offsetTop + $('hook1').offsetHeight + 24) + 'px';
+    const sweep = outCubic(prog(t, 3.0, 3.55));
+    for (const r of receipts) {
+      const p = prog(t, r.t0, r.t0 + .5);
+      const fall = 1 - Math.pow(1 - p, 2.4);
+      const bounce = p < 1 ? 0 : Math.sin(prog(t, r.t0 + .5, r.t0 + .8) * Math.PI) * 10;
+      let x = r.x, y = -420 + (r.y + 420) * fall - bounce, rot = r.r * (0.4 + .6 * fall), s = r.s, o = p > 0 ? 1 : 0;
+      x += (540 - 115 - x) * sweep; y += (600 - 159 - y) * sweep; rot *= 1 - sweep; s *= 1 - .9 * sweep; o *= 1 - prog(t, 3.25, 3.55);
+      css(r.el, { left: x + 'px', top: y + 'px', transform: `rotate(${rot}deg) scale(${s})`, opacity: o });
+    }
+    inOutEl($('hook1'), t, 0.15, 3.15, { dy: 40 });
+    inOutEl($('hook2'), t, 1.5, 3.15, { dy: 40 });
+    const lp = prog(t, 3.3, 3.8);
+    css($('logo'), { transform: `scale(${outBack(lp)}) rotate(${(1 - lp) * -12}deg)`, opacity: clamp(lp * 3) * (1 - inCubic(prog(t, 6.2, 6.5))) });
+    inOutEl($('wordmark'), t, 3.5, 6.5, { dy: 40, e: .3 });
+    inOutEl($('tagline'), t, 3.75, 6.5, { dy: 30, e: .3 });
+  }
+
+  // ---- 3 + 4: Android, then the web ----
+  if (show('s34', 6.5, 15.6)) {
+    // The step chip and the phone sit under the headline, however many lines that wraps to.
+    const chipTop = $('androidCopy').offsetTop + $('androidCopy').offsetHeight + 28, base = Math.max(690, chipTop + 96);
+    // Phone: centred below the headline, then shrinks to the lower left under the browser at 12.
+    const enter = outCubic(prog(t, 6.5, 7.0)), move = inOut(prog(t, 12.0, 12.6)), leave = inCubic(prog(t, 15.3, 15.55));
+    const ps = .92 - move * .3;
+    const px = 345 - move * 265, py = base + (1 - enter) * 240 + move * (850 - base) + leave * 600;
+    css($('phone'), { left: px + 'px', top: py + 'px', transform: `scale(${ps})`, opacity: enter * (1 - leave), zIndex: 3 });
+
+    let cur = 0; SCREENS.forEach(([, s], i) => { if (t >= s) cur = i; });
+    SCREENS.forEach(([name, s], i) => {
+      const el = $('ph-' + name);
+      if (i === cur) {
+        const p = SLIDE.has(name) ? outCubic(prog(t, s, s + .32)) : 1;
+        css(el, { display: 'block', zIndex: 2, transform: `translateX(${(1 - p) * 100}%)`, opacity: name === 'h1' ? prog(t, s, s + .25) : 1 });
+      } else if (i === cur - 1) {
+        const p = outCubic(prog(t, SCREENS[cur][1], SCREENS[cur][1] + .32));
+        css(el, { display: 'block', zIndex: 1, transform: SLIDE.has(SCREENS[cur][0]) ? `translateX(${-30 * p}%)` : 'none', opacity: 1 });
+      } else el.style.display = 'none';
+    });
+    const dark = ['s1', 's4', 's5'].includes(SCREENS[cur][0]);
+    css(document.querySelector('.status'), { background: dark ? '#0f1116' : '#fff', color: dark ? '#fff' : '#12151B' });
+    document.querySelectorAll('.status svg *').forEach((n) => { if (n.getAttribute('fill') !== 'none') n.setAttribute('fill', dark ? '#fff' : '#12151B'); if (n.getAttribute('stroke')) n.setAttribute('stroke', dark ? '#fff' : '#12151B'); });
+    $('flash').style.opacity = Math.sin(prog(t, 7.85, 8.15) * Math.PI);
+    const tap = (at, x, y) => { const p = prog(t, at, at + .45); return p > 0 && p < 1 ? { p, x: x * 400 / 390, y: y * 400 / 390 + 28 } : null; };
+    const tp = tap(8.75, 195, 628) || tap(10.0, 195, 734);
+    css($('pripple'), tp ? { display: 'block', left: tp.x + 'px', top: tp.y + 'px', transform: `scale(${.3 + outCubic(tp.p)})`, opacity: .9 * (1 - tp.p) } : { display: 'none' });
+
+    inOutEl($('androidCopy'), t, 6.6, 12.25, { dy: 30, e: .3 });
+    // Step chip under the headline: 1 Scan → 2 Snap → 3 Save, ticking green once saved.
+    const stage = t < 8 ? 0 : t < 9 ? 1 : 2;
+    $('chipN').textContent = t >= 10.5 ? '✓' : STEPS[stage][0];
+    $('chipT').textContent = STEPS[stage][1];
+    $('chip').className = 'stepchip' + (t >= 10.5 ? ' done' : '');
+    const pop = stage === 0 ? 1 : outBack(prog(t, stage === 1 ? 8.0 : 9.0, (stage === 1 ? 8.0 : 9.0) + .3));
+    css($('chip'), { left: '80px', top: chipTop + 'px' });
+    inOutEl($('chip'), t, 6.8, 12.25, { dy: 20, e: .3, extra: `scale(${.85 + .15 * pop})` });
+    $('chip').style.transformOrigin = '0 50%';
+
+    // Browser at 88 %, centred, under the caption.
+    const bIn = outCubic(prog(t, 12.1, 12.6)), bs = .78;
+    const bx = 70 - (1 - bIn) * 260, by = 560 + leave * 600;
+    css($('browser'), { left: bx + 'px', top: by + 'px', transform: `scale(${bs})`, opacity: bIn * (1 - leave), display: t >= 12 ? 'block' : 'none', zIndex: 2 });
+    inOutEl($('webCap'), t, 12.2, 15.55, { dy: 30, e: .25 });
+    $('wl').style.opacity = prog(t, 13.75, 13.95);
+    const cp = inOut(prog(t, 12.7, 13.4));
+    css($('cursor'), { left: (760 + (412 - 760) * cp) + 'px', top: (44 + 420 + (640 - 420) * cp) + 'px', opacity: prog(t, 12.6, 12.8) });
+    const wp = prog(t, 13.5, 13.95);
+    css($('wripple'), wp > 0 && wp < 1 ? { display: 'block', left: '412px', top: (44 + 640) + 'px', transform: `scale(${.3 + outCubic(wp)})`, opacity: .9 * (1 - wp) } : { display: 'none' });
+  }
+
+  // ---- 5: Drive above, Sheets below ----
+  if (show('s5', 15.6, 21.6)) {
+    inOutEl($('dcap'), t, 15.6, 21.55, { dy: 30, e: .25 });
+    inOutEl($('dsub'), t, 17.4, 21.55, { dy: 20, e: .25 });
+    const enter = outCubic(prog(t, 15.6, 16.05)), leave = inCubic(prog(t, 21.3, 21.55));
+    for (const [id, dy] of [['drive', -1], ['sheet', 1]]) css($(id), { opacity: enter * (1 - leave), transform: `translateY(${(1 - enter) * dy * 90}px) scale(${1 - leave * .05})` });
+    ROWS.forEach((_, i) => {
+      const at = 16.0 + i * .25, p = outCubic(prog(t, at, at + .3));
+      css(fileEls[i], { opacity: p, transform: `translateX(${(1 - p) * -30}px)` });
+      const q = outCubic(prog(t, at + .12, at + .42));
+      css(rowEls[i], { opacity: q, transform: `translateY(${(1 - q) * 16}px)` });
+    });
+    const lk = prog(t, 19.0, 19.6), on = t >= 18.9;
+    const link = rowEls[6].querySelector('td:last-child');
+    fileEls[6].classList.toggle('glow', on); link.classList.toggle('glow', on);
+    const fr = fileEls[6].getBoundingClientRect(), lr = link.getBoundingClientRect(), st = $('stage').getBoundingClientRect();
+    // From the photo's row, out along the left edge and back into the row's link cell.
+    const x1 = fr.left - st.left + 6, y1 = fr.top - st.top + fr.height / 2, x2 = lr.left - st.left + 6, y2 = lr.top - st.top + lr.height / 2;
+    const path = $('wirePath');
+    path.setAttribute('d', `M${x1},${y1} C${x1 - 70},${y1 + 60} ${x1 - 70},${y2 - 20} ${x1 + 10},${y2 + 12} S${x2 - 80},${y2 + 40} ${x2},${y2}`);
+    const len = path.getTotalLength();
+    css(path, { strokeDasharray: len, strokeDashoffset: len * (1 - inOut(lk)), opacity: on ? 1 - leave : 0 });
+  }
+
+  // ---- 6: outro ----
+  if (show('s6', 21.5, 99)) {
+    const lp = prog(t, 21.6, 22.1);
+    css($('logo2'), { opacity: clamp(lp * 3), transform: `scale(${outBack(lp)})` });
+    inOutEl($('out1'), t, 21.8, 99, { dy: 40 });
+    inOutEl($('out2'), t, 22.05, 99, { dy: 30 });
+    inOutEl($('out3'), t, 22.3, 99, { dy: 30 });
+    inOutEl($('out4'), t, 22.5, 99, { dy: 30 });
+  }
+}
+window.render = render;
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))]);
+render(0);
+</script>
+</body></html>

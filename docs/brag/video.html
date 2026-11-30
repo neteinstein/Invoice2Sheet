@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Invoice2Sheet launch video</title>
+<html><head><meta charset="utf-8"><title>Receipt2Sheet launch video</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
 <style>
@@ -118,7 +118,7 @@
     <h1 class="hook abs" id="hook1" style="top:170px">Expense report due Friday.</h1>
     <h1 class="hook abs" id="hook2" style="top:300px;color:var(--orange)">Receipts: somewhere.</h1>
     <img class="logo" id="logo" src="assets/logo.svg" style="width:230px;height:230px;left:845px;top:190px">
-    <h1 class="wordmark abs" id="wordmark" style="top:450px">Invoice2Sheet</h1>
+    <h1 class="wordmark abs" id="wordmark" style="top:450px">Receipt2Sheet</h1>
     <div class="tagline abs" id="tagline" style="top:610px">Scan the QR. It lands in <em>Google Sheets</em>.</div>
   </div>
 
@@ -199,6 +199,33 @@ const inOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const outBack = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const inCubic = (x) => x * x * x;
 function css(el, o) { for (const k in o) el.style[k] = o[k]; }
+
+// ?lang=pt swaps in the Portuguese copy and the app's Portuguese screens (assets-pt/).
+const PT = new URLSearchParams(location.search).get('lang') === 'pt';
+const SHOTS = PT ? 'assets-pt/' : 'assets/';
+const MONTH = PT ? 'nov' : 'Nov';
+if (PT) {
+  document.documentElement.lang = 'pt-PT';
+  const T = {
+  "#hook1": "Relatório de despesas até sexta.",
+  "#hook2": "Faturas: algures por aí.",
+  ".headline": "Digitalize o QR de qualquer <em>fatura portuguesa</em>.",
+  "#drive .title": "O meu disco <span>›</span> Faturas",
+  "#drive .head": "<div></div><div>Nome</div><div style=\"text-align:right\">Adicionada</div>",
+  "#tagline": "Digitalize o QR. Vai direto para o <em>Google Sheets</em>.",
+  "#st0": "<div class=\"n\">1</div>Digitalize o QR",
+  "#st1": "<div class=\"n\">2</div>Fotografe a fatura",
+  "#st2": "<div class=\"n\">3</div>Guarde, e já está",
+  "#webCap": "A mesma app na <em>web</em>.",
+  "#lblWeb": "Navegador",
+  "#dcap": "Cada fatura <em>arquivada</em>. Cada linha <em>ligada</em>.",
+  "#dsub": "Fotos com data, loja e número. Um separador por mês.",
+  "#out1": "Relatório de despesas? <span style=\"color:var(--orange)\">Já está.</span>",
+  "#out2": "Para trabalhadores e freelancers que guardam faturas."
+};
+  for (const [sel, html] of Object.entries(T)) document.querySelector(sel).innerHTML = html;
+  $('wh').src = SHOTS + 'web-home.png'; $('wl').src = SHOTS + 'web-hist.png';
+}
 /** Fades/rises an element in over [a, a+d] and out over [b-e, b]. */
 function inOutEl(el, t, a, b, { d = .35, e = .25, dy = 30 } = {}) {
   const pi = outCubic(prog(t, a, a + d)), po = inCubic(prog(t, b - e, b));
@@ -221,7 +248,7 @@ for (let i = 0; i < 18; i++) {
 // ---------- phone screens ----------
 const SCREENS = [['s1', 6.5], ['s4', 7.25], ['s5', 7.62], ['p5', 8.0], ['r2', 9.0], ['v3', 10.5], ['h1', 12.0]];
 const SLIDE = new Set(['p5', 'r2', 'v3']);
-for (const [s] of SCREENS) { const img = document.createElement('img'); img.src = `assets/${s}.png`; img.id = 'ph-' + s; $('pshots').appendChild(img); }
+for (const [s] of SCREENS) { const img = document.createElement('img'); img.src = `${SHOTS}${s}.png`; img.id = 'ph-' + s; $('pshots').appendChild(img); }
 
 // ---------- drive + sheet ----------
 const ROWS = [
@@ -236,7 +263,7 @@ const ROWS = [
 const fileEls = [], rowEls = [];
 ROWS.forEach(([d, m, n, tot], i) => {
   const f = document.createElement('div'); f.className = 'row';
-  f.innerHTML = `<div class="thumb"><img src="assets/invoice.jpg"></div><div class="name">${d} ${m} ${n}.jpg</div><div class="date">${+d.slice(8)} Nov</div>`;
+  f.innerHTML = `<div class="thumb"><img src="assets/invoice.jpg"></div><div class="name">${d} ${m} ${n}.jpg</div><div class="date">${+d.slice(8)} ${MONTH}</div>`;
   $('fileRows').appendChild(f); fileEls.push(f);
   const r = document.createElement('tr');
   r.innerHTML = `<td class="rn">${i + 2}</td><td>${d}</td><td>${m}</td><td class="num">${tot}</td><td><span class="link">${d} ${m}…</span></td>`;
