@@ -1,0 +1,1 @@
+First release. Scan the QR code on a Portuguese invoice, photograph it, review the details and save it as a row in your Google Sheet, with the photo in your Google Drive. Saves run in the background with automatic retries and duplicate protection. Portuguese and English interface.

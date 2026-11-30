@@ -1,0 +1,37 @@
+Expense report due and the receipts are somewhere in your bag? Receipt2Sheet reads the fiscal QR
+code printed on every Portuguese invoice, files a photo of the invoice in your Google Drive and adds
+it as a row to your Google Sheet. No typing, no server in between.
+
+HOW IT WORKS
+1. Set up once. Sign in with Google and pick (or create) a spreadsheet for the rows and a Drive
+   folder for the photos.
+2. Scan the QR code. The camera decodes the fiscal QR code (Portaria n.º 195/2020): seller and
+   buyer NIF, date, document number, ATCUD, VAT and total. Codes that aren't Portuguese invoices are
+   rejected on the spot. An invoice without a readable code can be pasted or typed in.
+3. Photograph the whole invoice. Use the camera or your gallery, then drag the corners to
+   straighten it.
+4. Review. Every field can be edited. The QR code has no shop name, so you type it once and it's
+   remembered for that NIF. NIF check digits, totals and missing ATCUDs are flagged.
+5. Save. The invoice is saved in the background: duplicates (same ATCUD) are skipped, the photo is
+   uploaded to your folder, and the row is added with a link to it.
+
+BUILT FOR REAL PAPERWORK
+• Background saving with automatic retries. Queued saves survive restarts and finish once you're
+  back online, even after the app is closed.
+• Duplicate protection: the same invoice is never added twice.
+• Columns matched by header, so it fits a spreadsheet you already use. Optionally start a new tab
+  each month.
+• A notification when each invoice is saved, skipped as a duplicate or failed.
+• History of every scan, with retry for anything that needs you.
+• Portuguese and English interface. Light, dark and system theme.
+
+YOUR DATA STAYS YOURS
+Receipt2Sheet has no server of its own. Invoices go straight from your phone to your own Google
+Sheets and Drive, and nothing is sent to the developer. No ads, no analytics, no tracking. Sign out
+at any time from Settings, or remove access at myaccount.google.com/permissions.
+
+WHO IT'S FOR
+Anyone who has to hand in receipts: employees filing expense reports, freelancers keeping their
+books, small businesses and families tracking what they spend and what counts for IRS deductions.
+
+Receipt2Sheet also runs on the web at receipt2sheet.pedrovicente.pt. Made by Pedro Vicente.

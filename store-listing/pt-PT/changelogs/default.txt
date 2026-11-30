@@ -1,0 +1,1 @@
+Primeira versão. Leia o código QR de uma fatura portuguesa, fotografe-a, reveja os dados e guarde-a como uma linha na sua Google Sheet, com a fotografia no seu Google Drive. As gravações correm em segundo plano, com novas tentativas automáticas e proteção contra duplicados. Interface em português e inglês.
