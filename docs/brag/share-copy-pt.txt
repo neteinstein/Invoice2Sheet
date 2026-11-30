@@ -1,1 +1,1 @@
-Relatório de despesas para entregar e as faturas perdidas na mala? O Invoice2Sheet lê o código QR de qualquer fatura portuguesa, guarda a foto no seu Google Drive e acrescenta a linha à sua Google Sheet, no Android e na web. receipt2sheet.pedrovicente.pt
+Relatório de despesas para entregar e as faturas perdidas na mala? O Receipt2Sheet lê o código QR de qualquer fatura portuguesa, guarda a foto no seu Google Drive e acrescenta a linha à sua Google Sheet, no Android e na web. receipt2sheet.pedrovicente.pt

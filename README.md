@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/logo/logo.svg" alt="Invoice2Sheet logo" width="128"></p>
+<p align="center"><img src="docs/logo/logo.svg" alt="Receipt2Sheet logo" width="128"></p>
 
-<h1 align="center">Invoice2Sheet</h1>
+<h1 align="center">Receipt2Sheet</h1>
 
 <p align="center">Scan the QR code on a Portuguese invoice. It becomes a row in your Google Sheet, with the photo filed in your Google Drive.</p>
 

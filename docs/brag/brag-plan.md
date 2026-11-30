@@ -1,4 +1,4 @@
-# Invoice2Sheet launch video: plan
+# Receipt2Sheet launch video: plan
 
 **Angle:** For anyone who has to hand in receipts, like employees filing expense reports or
 freelancers and small-business owners keeping their own books. The shoebox of crumpled receipts
@@ -33,7 +33,7 @@ receipt landing, a tap, a row filed) sits on that grid.
 | # | Time | Scene | On screen |
 |---|------|-------|-----------|
 | 1 | 0.0–3.0 | Hook | Receipts land on 16th notes and pile up. "Expense report due Friday." then "Receipts: somewhere." |
-| 2 | 3.0–6.5 | Reveal | On the drop the pile is pulled into the logo. "Invoice2Sheet" / "Scan the QR. It lands in Google Sheets." |
+| 2 | 3.0–6.5 | Reveal | On the drop the pile is pulled into the logo. "Receipt2Sheet" / "Scan the QR. It lands in Google Sheets." |
 | 3 | 6.5–12.0 | Android | Phone: the scanner finds the QR, then the invoice photo (tap Continue at 8.75), then Review (tap Save at 10.0), then Home with "Saved". Left side: "Scan the QR on any Portuguese invoice." with a 1-2-3 step list in sync. |
 | 4 | 12.0–15.5 | Web | A browser slides in with the web app's Home and the phone moves aside. The cursor clicks History at 13.5. "Same app on the web." |
 | 5 | 15.5–21.5 | Drive | A Drive folder (left) and the "Despesas 2026" sheet (right, tab 2026-11) fill in step on 8th notes. At 19.0 a wire links the newest row to its photo. "Every receipt filed. Every row linked." / "Photos named by date, shop and number. One tab per month." |
@@ -49,11 +49,12 @@ Needs Node, ffmpeg, `uv` and the web build from `docs/demo/` (`node docs/demo/re
    over HTTP, for example `curl -s localhost:7788 -d '{"tap":[195,667],"wait":1500,"shot":"x"}'`.
    The screens in `assets/` were captured this way. `seed.js`, sent as `{"eval": …}`, adds the
    made-up invoices for the busy Home and History screens.
+   `capture.sh en|pt` replays the whole flow and grabs the screens that show the app's title.
 2. `uv run --with numpy python docs/brag/music.py` writes `work/music.wav`.
 3. `node docs/brag/render.mjs` renders `video.html` frame by frame. Every frame is a pure function
    of time (`render(t)`). It then muxes the frames with the music into `work/brag-raw.mp4`. Pass
    `--stills 3.2,8.1` to get stills only.
-4. Frame 0 of `brag.mp4` is the poster (`brag.jpg`, t = 24 s). `brag.gif` (English) and `brag-pt.gif` (Portuguese, the one the README shows) are the autoplay versions
+4. `finalize.sh <name>` bakes the poster in, muxes the MP4 and makes the GIF. Frame 0 of `brag.mp4` is the poster (`brag.jpg`, t = 24 s). `brag.gif` (English) and `brag-pt.gif` (Portuguese, the one the README shows) are the autoplay versions
    for the README, at 720 px and 10 fps.
 
 ## Vertical cut for Reels, TikTok and Shorts
