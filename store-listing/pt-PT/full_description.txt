@@ -1,0 +1,40 @@
+Tem um relatório de despesas para entregar e as faturas estão perdidas na carteira? O Receipt2Sheet
+lê o código QR fiscal impresso em todas as faturas portuguesas, guarda uma fotografia da fatura no
+seu Google Drive e acrescenta-a como uma linha na sua Google Sheet. Sem escrever nada e sem nenhum
+servidor pelo meio.
+
+COMO FUNCIONA
+1. Configure uma vez. Inicie sessão com a sua conta Google e escolha (ou crie) uma folha de cálculo
+   para as linhas e uma pasta do Drive para as fotografias.
+2. Leia o código QR. A câmara lê o código QR fiscal (Portaria n.º 195/2020): NIF do vendedor e do
+   comprador, data, número do documento, ATCUD, IVA e total. Códigos que não sejam de faturas
+   portuguesas são logo rejeitados. Uma fatura sem código legível pode ser colada ou escrita.
+3. Fotografe a fatura completa. Use a câmara ou a galeria e arraste os cantos para a endireitar.
+4. Reveja. Todos os campos são editáveis. O código QR não tem o nome da loja, por isso escreve-o uma
+   vez e fica memorizado para esse NIF. Dígitos de controlo do NIF, totais e ATCUD em falta são
+   assinalados.
+5. Guarde. A fatura é guardada em segundo plano: os duplicados (mesmo ATCUD) são ignorados, a
+   fotografia é enviada para a sua pasta e a linha é acrescentada com uma ligação para ela.
+
+FEITO PARA A PAPELADA A SÉRIO
+• Gravação em segundo plano com novas tentativas automáticas. As gravações pendentes sobrevivem a
+  reinícios e terminam quando voltar a ter rede, mesmo com a aplicação fechada.
+• Proteção contra duplicados: a mesma fatura nunca é acrescentada duas vezes.
+• Colunas associadas pelo cabeçalho, para encaixar numa folha de cálculo que já usa. Opcionalmente,
+  um separador novo em cada mês.
+• Uma notificação quando cada fatura é guardada, ignorada por ser duplicada ou falha.
+• Histórico de todas as leituras, com nova tentativa para o que precisar de si.
+• Interface em português e inglês. Tema claro, escuro ou do sistema.
+
+OS SEUS DADOS SÃO SEUS
+O Receipt2Sheet não tem servidor próprio. As faturas vão diretamente do seu telemóvel para o seu
+Google Sheets e Drive, e nada é enviado ao programador. Sem anúncios, sem estatísticas, sem
+rastreio. Pode terminar sessão a qualquer momento nas Definições ou remover o acesso em
+myaccount.google.com/permissions.
+
+PARA QUEM É
+Para quem tem de entregar faturas: quem faz relatórios de despesas, trabalhadores independentes que
+mantêm as contas em dia, pequenas empresas e famílias que querem saber o que gastam e o que conta
+para as deduções do IRS.
+
+O Receipt2Sheet também funciona na web em receipt2sheet.pedrovicente.pt. Feito por Pedro Vicente.
