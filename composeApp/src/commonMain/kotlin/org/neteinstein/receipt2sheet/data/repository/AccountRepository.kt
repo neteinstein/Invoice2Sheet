@@ -5,8 +5,10 @@ import org.neteinstein.receipt2sheet.platform.tr
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.forms.submitForm
 import io.ktor.client.request.get
 import io.ktor.http.isSuccess
+import io.ktor.http.parameters
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +19,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.neteinstein.receipt2sheet.data.auth.AccessTokenProvider
 import org.neteinstein.receipt2sheet.data.auth.GoogleAuthProvider
+import org.neteinstein.receipt2sheet.data.auth.GoogleScopes
+import org.neteinstein.receipt2sheet.data.auth.MissingPermissionsException
 import org.neteinstein.receipt2sheet.data.auth.NotSignedInException
 import org.neteinstein.receipt2sheet.data.auth.OAuthClientSetup
 import org.neteinstein.receipt2sheet.data.local.KeyValueStore
@@ -24,6 +28,7 @@ import org.neteinstein.receipt2sheet.domain.model.GoogleAccount
 
 private const val KEY_ACCOUNT = "account"
 private const val USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
+private const val TOKENINFO_URL = "https://oauth2.googleapis.com/tokeninfo"
 
 /**
  * The signed-in Google account persisted across launches. Also the
@@ -39,7 +44,11 @@ interface AccountRepository : AccessTokenProvider {
     /** Entering the OAuth client ID in the app, on platforms that need one (iOS, web); null on Android. */
     val oauthClientSetup: OAuthClientSetup?
 
-    /** Runs Google sign-in and fetches the account's email/name. Throws with a user-facing message on failure. */
+    /**
+     * Runs Google sign-in and fetches the account's email/name. Throws with a user-facing message on
+     * failure, and [MissingPermissionsException] when a scope in [GoogleScopes.REQUIRED] wasn't
+     * granted; the account isn't stored then.
+     */
     suspend fun signInWithGoogle(): GoogleAccount
 
     suspend fun signOut()
@@ -61,6 +70,8 @@ class DefaultAccountRepository(
 
     override suspend fun signInWithGoogle(): GoogleAccount {
         val token = auth.signIn()
+        val missing = GoogleScopes.REQUIRED - grantedScopes(token)
+        if (missing.isNotEmpty()) throw MissingPermissionsException(missing)
         val response = http.get(USERINFO_URL) { bearerAuth(token) }
         if (!response.status.isSuccess()) error(tr("Signed in, but Google didn't return your profile (${response.status.value}).", "Sessão iniciada, mas o Google não devolveu o seu perfil (${response.status.value})."))
         val info: UserInfo = response.body()
@@ -77,6 +88,17 @@ class DefaultAccountRepository(
     override suspend fun accessToken(forceRefresh: Boolean): String {
         if (_account.value == null) throw NotSignedInException(tr("Sign in to Google first.", "Inicie primeiro sessão no Google."))
         return auth.accessToken(forceRefresh)
+    }
+
+    /**
+     * The scopes [token] was actually granted, per Google's tokeninfo endpoint. Asked of Google
+     * rather than each platform's sign-in SDK so Android, iOS and the web are checked the same way.
+     * The token goes in the POST body, not the URL.
+     */
+    private suspend fun grantedScopes(token: String): Set<String> {
+        val response = http.submitForm(TOKENINFO_URL, parameters { append("access_token", token) })
+        if (!response.status.isSuccess()) error(tr("Couldn't check the permissions you gave Google (${response.status.value}). Try again.", "Não foi possível verificar as permissões dadas ao Google (${response.status.value}). Tente novamente."))
+        return response.body<TokenInfo>().scope.orEmpty().split(' ').filter { it.isNotBlank() }.toSet()
     }
 
     /** Restores the persisted account; a leftover demo account from older builds is dropped so the user lands on sign-in. */
@@ -99,4 +121,7 @@ class DefaultAccountRepository(
 
     @Serializable
     private data class UserInfo(val email: String? = null, val name: String? = null)
+
+    @Serializable
+    private data class TokenInfo(val scope: String? = null)
 }
