@@ -1,4 +1,4 @@
-// Stands in for Google during the recording: the Identity Services script, the userinfo endpoint,
+// Stands in for Google during the recording: the Identity Services script, the tokeninfo and userinfo endpoints,
 // and the Drive v3 / Sheets v4 calls GoogleSheetsGateway makes. Nothing leaves the machine, and
 // every request is logged so the video can show exactly what the app asked Google for.
 import { readFileSync } from 'node:fs';
@@ -66,6 +66,13 @@ export function createGoogleMock() {
     if (url.host === 'accounts.google.com') return route.fulfill({ contentType: 'text/javascript', body: GIS_STUB });
     if (url.host === 'cdn.jsdelivr.net') return route.fulfill({ contentType: 'text/javascript', body: JSQR });
     if (url.pathname === '/oauth2/v3/userinfo') return json(route, ACCOUNT);
+    // Sign-in checks the token was granted every required scope (AccountRepository.grantedScopes).
+    if (url.host === 'oauth2.googleapis.com' && url.pathname === '/tokeninfo') {
+      return json(route, {
+        scope: 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive '
+          + 'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid',
+      });
+    }
 
     if (url.pathname === '/drive/v3/files') {
       if (method === 'POST') {
