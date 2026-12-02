@@ -20,8 +20,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -30,12 +33,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
+import org.neteinstein.receipt2sheet.platform.AppLanguage
 import org.neteinstein.receipt2sheet.platform.PermissionStatus
+import org.neteinstein.receipt2sheet.platform.showsLanguageToggle
 import org.neteinstein.receipt2sheet.platform.rememberCameraPermissionState
 import org.neteinstein.receipt2sheet.platform.rememberNotificationPermissionState
 import org.neteinstein.receipt2sheet.ui.components.FaturaCard
@@ -224,6 +230,17 @@ fun SettingsScreen(
                 }
             }
 
+            // Phones pick the language here; the web build has a top-right toggle instead (App.kt).
+            if (!showsLanguageToggle) {
+                item {
+                    SettingsSection(title = tr("Language", "Idioma")) {
+                        // Each option is written in its own language so it can be found whatever the current one is.
+                        LanguageRow(label = "Português", selected = state.language == AppLanguage.PT) { viewModel.setLanguage(AppLanguage.PT) }
+                        LanguageRow(label = "English", selected = state.language == AppLanguage.EN) { viewModel.setLanguage(AppLanguage.EN) }
+                    }
+                }
+            }
+
             item {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 26.dp),
@@ -263,6 +280,21 @@ private fun SettingsSwitchRow(title: String, subtitle: String, checked: Boolean,
         }
         Spacer(Modifier.width(12.dp))
         Switch(checked = checked, onCheckedChange = onCheckedChange, colors = SwitchDefaults.colors(checkedTrackColor = FaturaColors.Accent))
+    }
+}
+
+@Composable
+private fun LanguageRow(label: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = FaturaColors.Ink)
+        RadioButton(selected = selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = FaturaColors.Accent))
     }
 }
 

@@ -8,6 +8,7 @@ import org.neteinstein.receipt2sheet.domain.model.AppTheme
 import org.neteinstein.receipt2sheet.domain.model.AppendRules
 import org.neteinstein.receipt2sheet.platform.AppLanguage
 import org.neteinstein.receipt2sheet.platform.appLanguage
+import org.neteinstein.receipt2sheet.platform.deviceLanguage
 
 private const val KEY_THEME = "theme"
 private const val KEY_LANGUAGE = "language"
@@ -18,7 +19,14 @@ private const val KEY_ALWAYS_SAVE_DEFAULT = "always_save_default"
 private const val KEY_NOTIFY_WHEN_SAVED = "notify_when_saved"
 private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
 
-class DefaultSettingsRepository(private val store: KeyValueStore) : SettingsRepository {
+/**
+ * @param deviceLanguage the language to use while the user hasn't picked one. Not stored, so the
+ *   app keeps following the device until a language is chosen in Settings.
+ */
+class DefaultSettingsRepository(
+    private val store: KeyValueStore,
+    deviceLanguage: () -> AppLanguage = ::deviceLanguage,
+) : SettingsRepository {
 
     private val _theme = MutableStateFlow(
         store.getString(KEY_THEME)?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() } ?: AppTheme.SYSTEM
@@ -31,7 +39,7 @@ class DefaultSettingsRepository(private val store: KeyValueStore) : SettingsRepo
     }
 
     private val _language = MutableStateFlow(
-        store.getString(KEY_LANGUAGE)?.let { runCatching { AppLanguage.valueOf(it) }.getOrNull() } ?: AppLanguage.PT
+        store.getString(KEY_LANGUAGE)?.let { runCatching { AppLanguage.valueOf(it) }.getOrNull() } ?: deviceLanguage()
     )
     override val language: StateFlow<AppLanguage> = _language.asStateFlow()
 
