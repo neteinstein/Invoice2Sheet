@@ -21,7 +21,24 @@ object GoogleScopes {
     const val PROFILE = "profile"
 
     val ALL = listOf(SPREADSHEETS, DRIVE, EMAIL, PROFILE)
+
+    /**
+     * What the app can't work without. Google's consent screen lets users untick individual
+     * scopes, so sign-in checks these were all granted before going any further.
+     */
+    val REQUIRED = listOf(SPREADSHEETS, DRIVE)
 }
+
+/**
+ * Thrown by sign-in when the user signed in but didn't grant every scope in [GoogleScopes.REQUIRED].
+ * @property missing the required scopes that weren't granted.
+ */
+class MissingPermissionsException(val missing: List<String>) : Exception(
+    tr(
+        "Receipt2Sheet needs access to your Google Sheets and Drive to save invoices. Sign in again and allow every permission.",
+        "O Receipt2Sheet precisa de acesso às suas Google Sheets e ao Drive para guardar faturas. Inicie sessão novamente e permita todas as permissões.",
+    )
+)
 
 /** Thrown when an access token can't be obtained without showing Google's sign-in UI again. */
 class NotSignedInException(message: String = tr("Your Google session expired. Sign in again.", "A sua sessão Google expirou. Inicie sessão novamente.")) : Exception(message)

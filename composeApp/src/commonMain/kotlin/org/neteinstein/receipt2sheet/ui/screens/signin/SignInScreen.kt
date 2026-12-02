@@ -1,5 +1,6 @@
 package org.neteinstein.receipt2sheet.ui.screens.signin
 
+import org.neteinstein.receipt2sheet.data.auth.GoogleScopes
 import org.neteinstein.receipt2sheet.platform.tr
 import org.neteinstein.receipt2sheet.ui.components.CopyrightFooter
 import org.neteinstein.receipt2sheet.ui.components.LegalNotice
@@ -53,7 +54,15 @@ fun SignInScreen(
     Column(modifier = Modifier.fillMaxSize().background(FaturaColors.Surface)) {
         FaturaTopBar(title = "", onBack = onBack)
 
-        Column(
+        if (state.missingPermissions.isNotEmpty()) {
+            MissingPermissionsBlocker(
+                missing = state.missingPermissions,
+                error = state.error,
+                isSigningIn = state.isSigningIn,
+                onGrant = viewModel::signInWithGoogle,
+                modifier = Modifier.weight(1f),
+            )
+        } else Column(
             modifier = Modifier.weight(1f).padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.Center,
         ) {
@@ -78,8 +87,8 @@ fun SignInScreen(
             Spacer(Modifier.height(24.dp))
 
             org.neteinstein.receipt2sheet.ui.components.FaturaCard(containerColor = FaturaColors.SurfaceMuted, contentPadding = 4.dp) {
-                PermissionRow(tr("View and manage your Google Sheets", "Ver e gerir as suas Google Sheets"))
-                PermissionRow(tr("Upload invoice photos to your Google Drive", "Carregar fotos de faturas para o seu Google Drive"))
+                PermissionRow(scopeLabel(GoogleScopes.SPREADSHEETS))
+                PermissionRow(scopeLabel(GoogleScopes.DRIVE))
                 PermissionRow(tr("See your name and email address", "Ver o seu nome e endereço de email"))
             }
 
@@ -152,6 +161,94 @@ fun SignInScreen(
             Spacer(Modifier.height(10.dp))
             CopyrightFooter()
         }
+    }
+}
+
+/** What a required Google scope lets the app do, as listed on this screen and on the blocker. */
+private fun scopeLabel(scope: String): String = when (scope) {
+    GoogleScopes.SPREADSHEETS -> tr("View and manage your Google Sheets", "Ver e gerir as suas Google Sheets")
+    GoogleScopes.DRIVE -> tr("Upload invoice photos to your Google Drive", "Carregar fotos de faturas para o seu Google Drive")
+    else -> scope
+}
+
+/**
+ * Shown instead of the sign-in screen when the user left a required permission unticked on
+ * Google's consent screen. There's no way past it but granting the permissions: the app can't
+ * save anything without them.
+ */
+@Composable
+private fun MissingPermissionsBlocker(
+    missing: List<String>,
+    error: String?,
+    isSigningIn: Boolean,
+    onGrant: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.padding(horizontal = 24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        FaturaIcons.AppLogo(size = 64.dp)
+        Spacer(Modifier.height(16.dp))
+        Text(
+            tr("More permissions needed", "São necessárias mais permissões"),
+            style = MaterialTheme.typography.headlineSmall,
+            color = FaturaColors.Ink,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            tr(
+                "Receipt2Sheet can't save invoices without these. Sign in again and, when Google asks, tick every box.",
+                "O Receipt2Sheet não consegue guardar faturas sem estas permissões. Inicie sessão novamente e, quando o Google perguntar, marque todas as opções.",
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = FaturaColors.Muted,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(24.dp))
+        org.neteinstein.receipt2sheet.ui.components.FaturaCard(
+            containerColor = FaturaColors.DangerSoft,
+            contentPadding = 4.dp,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            missing.forEach { MissingPermissionRow(scopeLabel(it)) }
+        }
+        Spacer(Modifier.height(24.dp))
+        error?.let {
+            Notice(text = it, color = FaturaColors.Danger, background = FaturaColors.DangerSoft)
+            Spacer(Modifier.height(12.dp))
+        }
+        FaturaPrimaryButton(
+            text = if (isSigningIn) tr("Connecting…", "A ligar…") else tr("Grant permissions", "Conceder permissões"),
+            onClick = onGrant,
+            enabled = !isSigningIn,
+        ) {
+            GoogleGlyph()
+        }
+    }
+}
+
+@Composable
+private fun MissingPermissionRow(text: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val danger = FaturaColors.Danger
+        androidx.compose.foundation.Canvas(Modifier.size(18.dp)) {
+            val w = size.width
+            val strokeWidth = w * 0.11f
+            drawCircle(color = danger, radius = size.minDimension / 2, style = androidx.compose.ui.graphics.drawscope.Stroke(width = strokeWidth))
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = strokeWidth, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            val a = w * 0.33f
+            val b = w * 0.67f
+            drawLine(danger, androidx.compose.ui.geometry.Offset(a, a), androidx.compose.ui.geometry.Offset(b, b), strokeWidth = stroke.width, cap = stroke.cap)
+            drawLine(danger, androidx.compose.ui.geometry.Offset(b, a), androidx.compose.ui.geometry.Offset(a, b), strokeWidth = stroke.width, cap = stroke.cap)
+        }
+        Text(text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = FaturaColors.Ink)
     }
 }
 

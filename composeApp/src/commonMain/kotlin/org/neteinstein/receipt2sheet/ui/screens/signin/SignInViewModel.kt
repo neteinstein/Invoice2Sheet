@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.neteinstein.receipt2sheet.data.auth.MissingPermissionsException
 import org.neteinstein.receipt2sheet.data.repository.AccountRepository
 import org.neteinstein.receipt2sheet.data.repository.FolderRepository
 import org.neteinstein.receipt2sheet.data.repository.SpreadsheetRepository
@@ -31,6 +32,11 @@ data class SignInUiState(
     val clientIdError: String? = null,
     val isSigningIn: Boolean = false,
     val error: String? = null,
+    /**
+     * Required Google scopes (see `GoogleScopes.REQUIRED`) the user left unticked on the consent
+     * screen. While non-empty the sign-in screen is replaced by a blocker that only offers to sign in again.
+     */
+    val missingPermissions: List<String> = emptyList(),
     val signedIn: Boolean = false,
 )
 
@@ -52,6 +58,8 @@ class SignInViewModel(
                 onSignedIn()
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: MissingPermissionsException) {
+                _state.update { it.copy(isSigningIn = false, missingPermissions = e.missing) }
             } catch (e: Exception) {
                 _state.update { it.copy(isSigningIn = false, error = e.message ?: tr("Google sign-in failed.", "O início de sessão no Google falhou.")) }
             }
@@ -100,6 +108,6 @@ class SignInViewModel(
         // Warm the lists up for the setup screen that follows.
         spreadsheetRepository.refresh()
         folderRepository.refresh()
-        _state.update { it.copy(isSigningIn = false, signedIn = true) }
+        _state.update { it.copy(isSigningIn = false, missingPermissions = emptyList(), signedIn = true) }
     }
 }
