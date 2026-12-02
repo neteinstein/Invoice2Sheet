@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.draw.clip
 import org.neteinstein.receipt2sheet.domain.model.AppTheme
 import org.neteinstein.receipt2sheet.platform.AppLanguage
+import org.neteinstein.receipt2sheet.platform.showsLanguageToggle
 import org.neteinstein.receipt2sheet.platform.showsThemeToggle
 import org.neteinstein.receipt2sheet.platform.systemPrefersDark
 import org.neteinstein.receipt2sheet.ui.components.FaturaIcons
@@ -66,22 +67,25 @@ fun App(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp),
             ) {
-                // Shows the language a tap switches to.
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .height(40.dp)
-                        .clip(CircleShape)
-                        .background(FaturaColors.Surface.copy(alpha = 0.9f))
-                        .clickable { settingsRepository.setLanguage(if (language == AppLanguage.PT) AppLanguage.EN else AppLanguage.PT) }
-                        .padding(horizontal = 12.dp),
-                ) {
-                    Text(
-                        if (language == AppLanguage.PT) "EN" else "PT",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = FaturaColors.Ink,
-                    )
+                // Web only: phones pick the language in Settings.
+                if (showsLanguageToggle) {
+                    // Shows the language a tap switches to.
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .height(40.dp)
+                            .clip(CircleShape)
+                            .background(FaturaColors.Surface.copy(alpha = 0.9f))
+                            .clickable { settingsRepository.setLanguage(if (language == AppLanguage.PT) AppLanguage.EN else AppLanguage.PT) }
+                            .padding(horizontal = 12.dp),
+                    ) {
+                        Text(
+                            if (language == AppLanguage.PT) "EN" else "PT",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = FaturaColors.Ink,
+                        )
+                    }
                 }
                 if (showsThemeToggle) {
                     val dark = when (theme) {

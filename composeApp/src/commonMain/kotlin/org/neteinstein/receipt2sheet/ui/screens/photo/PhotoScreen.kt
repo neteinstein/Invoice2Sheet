@@ -103,7 +103,7 @@ fun PhotoScreen(
             val bitmap = remember(bytes) { bytes?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() } }
             when {
                 state.isSaving -> Text(tr("Processing photo…", "A processar a foto…"), style = MaterialTheme.typography.bodySmall, color = FaturaColors.Muted)
-                bitmap != null -> Image(bitmap = bitmap, contentDescription = "Invoice photo", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(8.dp))
+                bitmap != null -> Image(bitmap = bitmap, contentDescription = tr("Invoice photo", "Foto da fatura"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(8.dp))
                 state.isPdf -> PlaceholderContent(tr("PDF attached", "PDF anexado"), tr("It will be uploaded as-is.", "Será carregado tal como está."))
                 else -> PlaceholderContent(tr("No photo yet", "Ainda sem foto"), tr("Lay the invoice flat, in good light, with all four corners visible.", "Coloque a fatura na horizontal, com boa luz e os quatro cantos visíveis."))
             }
@@ -144,9 +144,9 @@ private fun CropStep(
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(FaturaColors.Surface)) {
-        FaturaTopBar(title = "Crop the invoice", onBack = onCancel)
+        FaturaTopBar(title = tr("Crop the invoice", "Recortar a fatura"), onBack = onCancel)
         Text(
-            "Drag the four corners onto the borders of the invoice.",
+            tr("Drag the four corners onto the borders of the invoice.", "Arraste os quatro cantos para as margens da fatura."),
             style = MaterialTheme.typography.bodySmall,
             color = FaturaColors.Muted,
             modifier = Modifier.padding(horizontal = 20.dp),
@@ -161,8 +161,8 @@ private fun CropStep(
             modifier = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 20.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            FaturaPrimaryButton(text = "Crop", onClick = onCrop)
-            FaturaGhostButton(text = "Use full photo", onClick = onUseFull)
+            FaturaPrimaryButton(text = tr("Crop", "Recortar"), onClick = onCrop)
+            FaturaGhostButton(text = tr("Use full photo", "Usar a foto inteira"), onClick = onUseFull)
         }
     }
 }

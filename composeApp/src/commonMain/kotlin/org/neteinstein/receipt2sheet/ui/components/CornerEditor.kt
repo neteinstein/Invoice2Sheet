@@ -24,6 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import org.neteinstein.receipt2sheet.platform.tr
 import org.neteinstein.receipt2sheet.ui.theme.FaturaColors
 
 /** The default crop: the whole photo, slightly inset so the handles are easy to grab. */
@@ -82,7 +83,7 @@ fun CornerEditor(
                 }
             },
     ) {
-        Image(bitmap = image, contentDescription = "Invoice photo", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+        Image(bitmap = image, contentDescription = tr("Invoice photo", "Foto da fatura"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
         Canvas(modifier = Modifier.fillMaxSize()) {
             val pts = (0..3).map { toScreen(it) }
             val quad = Path().apply {

@@ -18,6 +18,7 @@ import org.neteinstein.receipt2sheet.data.repository.SettingsRepository
 import org.neteinstein.receipt2sheet.data.repository.SpreadsheetRepository
 import org.neteinstein.receipt2sheet.domain.model.AppendRules
 import org.neteinstein.receipt2sheet.domain.model.GoogleAccount
+import org.neteinstein.receipt2sheet.platform.AppLanguage
 import org.neteinstein.receipt2sheet.ui.MessageCenter
 import org.neteinstein.receipt2sheet.ui.screens.common.SignOutAction
 
@@ -28,6 +29,7 @@ data class SettingsUiState(
     val appendRules: AppendRules = AppendRules(),
     val notifyWhenSaveFinishes: Boolean = true,
     val isReconnecting: Boolean = false,
+    val language: AppLanguage = AppLanguage.EN,
 )
 
 class SettingsViewModel(
@@ -57,9 +59,9 @@ class SettingsViewModel(
         )
     }
 
-    val state: StateFlow<SettingsUiState> = combine(base, isReconnecting) { state, reconnecting ->
-        state.copy(isReconnecting = reconnecting)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsUiState())
+    val state: StateFlow<SettingsUiState> = combine(base, isReconnecting, settingsRepository.language) { state, reconnecting, language ->
+        state.copy(isReconnecting = reconnecting, language = language)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsUiState(language = settingsRepository.language.value))
 
     private val signOutAction = SignOutAction(accountRepository, invoiceRepository, spreadsheetRepository, folderRepository)
 
@@ -99,4 +101,6 @@ class SettingsViewModel(
     }
 
     fun setNotifyWhenSaveFinishes(value: Boolean) = settingsRepository.setNotifyWhenSaveFinishes(value)
+
+    fun setLanguage(language: AppLanguage) = settingsRepository.setLanguage(language)
 }

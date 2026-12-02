@@ -4,6 +4,7 @@ import org.neteinstein.receipt2sheet.data.local.KeyValueStore
 import org.neteinstein.receipt2sheet.data.repository.DefaultSettingsRepository
 import org.neteinstein.receipt2sheet.domain.model.AppTheme
 import org.neteinstein.receipt2sheet.platform.AppLanguage
+import org.neteinstein.receipt2sheet.platform.appLanguageFor
 import org.neteinstein.receipt2sheet.platform.appLanguage
 import org.neteinstein.receipt2sheet.testing.InMemoryKeyValueStore
 import kotlin.test.Test
@@ -44,15 +45,27 @@ class SettingsRepositoryTest {
     }
 
     @Test
-    fun language_defaultsToPortuguese_andPersistsEnglish() {
+    fun language_followsDevice_untilChosen() {
         val store = InMemoryKeyValueStore()
-        val repository = DefaultSettingsRepository(store)
-        assertEquals(AppLanguage.PT, repository.language.value)
+        assertEquals(AppLanguage.EN, DefaultSettingsRepository(store) { AppLanguage.EN }.language.value)
+        assertEquals(AppLanguage.PT, DefaultSettingsRepository(store) { AppLanguage.PT }.language.value)
 
-        repository.setLanguage(AppLanguage.EN)
+        DefaultSettingsRepository(store) { AppLanguage.PT }.setLanguage(AppLanguage.EN)
 
         assertEquals(AppLanguage.EN, appLanguage)
-        assertEquals(AppLanguage.EN, DefaultSettingsRepository(store).language.value)
-        repository.setLanguage(AppLanguage.PT)
+        // A chosen language wins over the device's.
+        assertEquals(AppLanguage.EN, DefaultSettingsRepository(store) { AppLanguage.PT }.language.value)
+        appLanguage = AppLanguage.PT
+    }
+
+    @Test
+    fun appLanguageFor_mapsPortugueseTagsOnly() {
+        assertEquals(AppLanguage.PT, appLanguageFor("pt"))
+        assertEquals(AppLanguage.PT, appLanguageFor("pt-PT"))
+        assertEquals(AppLanguage.PT, appLanguageFor("pt_BR"))
+        assertEquals(AppLanguage.EN, appLanguageFor("en-US"))
+        assertEquals(AppLanguage.EN, appLanguageFor("es"))
+        assertEquals(AppLanguage.EN, appLanguageFor(""))
+        assertEquals(AppLanguage.EN, appLanguageFor(null))
     }
 }
