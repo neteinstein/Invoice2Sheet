@@ -7,17 +7,19 @@
 ## Live recording for OAuth verification (`record-live.mjs`)
 
 Records the live web app (https://receipt2sheet.pedrovicente.pt/app) with a real Google account,
-showing Google's real consent screen and its `client_id`:
+showing Google's real consent screen and its `client_id`.
 
-- **Windows:** Chrome opens two windows side by side, the app at phone size and a caption window.
-  The Chrome profile is fresh, with no cookies and nothing from your own browser.
+**Nothing automates the browser.** Google refuses to sign in to a browser controlled by automation
+tools ("This browser or app may not be secure"), so you click through the demo yourself and the
+script guides you:
+
+- **Chrome:** it opens a plain Google Chrome with a fresh, empty profile at the app (phone-sized
+  window), plus a caption window. The captions come from a small local page served by the script.
 - **Recording:** macOS `screencapture` records the whole screen, including Chrome's address bar, to
   `live-demo.mov`.
-- **What the script does:** it drives only the app's own screens. **It never touches Google's
-  pages.** When Google's sign-in and consent window opens, the script waits until you've signed in
-  and approved, and the caption window shows the `client_id` from that window's URL.
-- **After saving:** it opens Google Drive and pauses while you open the spreadsheet (the new row)
-  and the folder (the photo).
+- **The terminal:** it shows what to do at each step. Do it in Chrome, press Enter, and the caption
+  moves on. It also copies the sample invoice's QR text to the clipboard for "Paste QR text", and
+  points you at a sample invoice photo.
 
 ```bash
 cd docs/demo
@@ -28,18 +30,14 @@ node record-live.mjs --no-capture  # or record yourself with Cmd+Shift+5
 
 Use a test Google account, since the demo saves a real row and a real photo in it. Before you start:
 
-- **Screen Recording permission:** the terminal needs it (System Settings > Privacy & Security >
-  Screen Recording). Without it, use `--no-capture`.
-- **Screen:** close or hide other windows. The script records the whole screen.
-- **In Google's window:** click the address bar or zoom in so the `client_id` is readable, and
-  approve **every** permission. Leave the browser language on English.
+- **Screen Recording permission:** the app you run it from needs it (System Settings > Privacy &
+  Security > Screen Recording). Without it, use `--no-capture`.
+- **Screen:** arrange the two windows side by side and hide everything else.
+- **In Google's window:** click the address bar so the `client_id` is readable, and approve
+  **every** permission. Leave the browser language on English.
 
 Afterwards, trim the start and end (QuickTime: Edit > Trim), upload to YouTube as **Unlisted**, and
 paste the link in the verification form in Google Cloud Console.
-
-The tap coordinates match the deployed app at a 390×780 viewport. The first two (welcome and
-sign-in) were checked against the live site. If a later screen's layout changes, update its
-coordinates in `record-live.mjs`; they're the same as in `record.mjs`.
 
 ## Mocked recording (`record.mjs`)
 
