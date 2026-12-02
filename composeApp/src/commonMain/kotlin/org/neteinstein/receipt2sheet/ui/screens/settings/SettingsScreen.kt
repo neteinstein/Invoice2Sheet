@@ -1,9 +1,10 @@
 package org.neteinstein.receipt2sheet.ui.screens.settings
 
+import org.neteinstein.receipt2sheet.platform.AUTHOR_URL
 import org.neteinstein.receipt2sheet.platform.appName
+import org.neteinstein.receipt2sheet.platform.appVersion
 
 import org.neteinstein.receipt2sheet.platform.tr
-import org.neteinstein.receipt2sheet.ui.components.CopyrightFooter
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -242,14 +244,17 @@ fun SettingsScreen(
             }
 
             item {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 26.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text("$appName v1.0.0", style = MaterialTheme.typography.bodySmall, color = FaturaColors.Muted)
-                    CopyrightFooter()
+                val uriHandler = LocalUriHandler.current
+                SettingsSection(title = tr("About", "Sobre")) {
+                    appVersion?.let { AboutRow(label = tr("Version", "Versão"), value = "$appName $it") }
+                    AboutRow(label = tr("Copyright", "Direitos de autor"), value = "© Pedro Vicente")
+                    AboutRow(
+                        label = tr("Website", "Website"),
+                        value = AUTHOR_URL.removePrefix("https://www."),
+                        onClick = { uriHandler.openUri(AUTHOR_URL) },
+                    )
                 }
+                Spacer(Modifier.height(26.dp))
             }
         }
     }
@@ -295,6 +300,21 @@ private fun LanguageRow(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = FaturaColors.Ink)
         RadioButton(selected = selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = FaturaColors.Accent))
+    }
+}
+
+@Composable
+private fun AboutRow(label: String, value: String, onClick: (() -> Unit)? = null) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(vertical = 11.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = FaturaColors.Ink)
+        Text(value, style = MaterialTheme.typography.labelMedium, color = if (onClick != null) FaturaColors.Accent else FaturaColors.Muted)
     }
 }
 

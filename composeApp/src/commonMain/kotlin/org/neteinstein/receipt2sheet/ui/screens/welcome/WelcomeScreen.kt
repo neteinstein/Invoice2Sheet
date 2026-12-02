@@ -3,7 +3,6 @@ package org.neteinstein.receipt2sheet.ui.screens.welcome
 import org.neteinstein.receipt2sheet.platform.appName
 
 import org.neteinstein.receipt2sheet.platform.tr
-import org.neteinstein.receipt2sheet.ui.components.CopyrightFooter
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -136,7 +135,7 @@ fun WelcomeScreen(onContinue: () -> Unit) {
                 Spacer(Modifier.width(6.dp))
                 Dot(on = false)
             }
-            CopyrightFooter(modifier = Modifier.padding(bottom = 20.dp))
+            Spacer(Modifier.height(20.dp))
         }
     }
 }
