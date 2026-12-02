@@ -13,7 +13,7 @@
         <img src="favicon.svg" alt="">
         <h1>Privacy Policy</h1>
     </header>
-    <p class="updated">Last updated: 18 October 2026</p>
+    <p class="updated">Last updated: 2 December 2026</p>
 
     <p>This policy explains how <strong>Receipt2Sheet</strong> ("the app") handles your
         information. The app is made by Pedro Vicente
@@ -52,7 +52,37 @@
     </ul>
     <p>Nothing is sent to me or to any server I run.</p>
 
-    <h2>3. Google user data</h2>
+    <h2>3. How your data is protected</h2>
+    <p>Invoice data, invoice photos and Google account data are sensitive, so the app protects them in
+        these ways:</p>
+    <ul>
+        <li><strong>Encrypted in transit.</strong> All network traffic goes directly from your device to
+            Google over HTTPS (TLS). The app doesn't make unencrypted connections, and the Android app
+            blocks them.</li>
+        <li><strong>No server in between.</strong> Your data never passes through or rests on a server I
+            run. I have no copy of it and no way to access it.</li>
+        <li><strong>Isolated on your device.</strong> On Android and iOS, data is kept in the app's private
+            storage, which the operating system keeps apart from other apps. It is protected by the
+            device's storage encryption where your device supports and enables it. On the web, data is
+            kept in your browser's storage for this site only, which other sites can't read.</li>
+        <li><strong>Sign-in tokens kept by the platform.</strong> On Android, the app doesn't store
+            Google access tokens at all: Google Play services issues and refreshes them. On iOS, tokens are
+            kept in the Keychain, encrypted and limited to this device, so they aren't synced or moved to
+            another device. On the web, the token is kept only in the browser tab's session storage, which
+            is cleared when you close the tab.</li>
+        <li><strong>Only the access the app needs.</strong> The app asks only for the Google permissions
+            listed in section 4. It checks that they were all granted before connecting your account, and
+            it uses them only when you act in the app.</li>
+        <li><strong>Kept only as long as needed.</strong> A photo is deleted from your device as soon as
+            it has been uploaded to your Drive. Signing out deletes the invoice history kept on the
+            device and asks Google to revoke the app's access. If you're offline at that moment, you can
+            also revoke it yourself, as described in section 8.</li>
+        <li><strong>Device backups.</strong> If you use Android's backup, your settings and invoice history
+            may be included in your device backup. Android encrypts that backup and stores it in your own
+            Google account. Sign-in tokens are never part of it.</li>
+    </ul>
+
+    <h2>4. Google user data</h2>
     <p>When you connect Google, the app asks for these permissions:</p>
     <ul>
         <li><strong>Google Sheets</strong> (<code>…/auth/spreadsheets</code>). The app uses it to read
@@ -73,7 +103,7 @@
         <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
         User Data Policy</a>, including the Limited Use requirements.</p>
 
-    <h2>4. Device permissions</h2>
+    <h2>5. Device permissions</h2>
     <ul>
         <li><strong>Camera.</strong> The app uses it to scan QR codes and photograph invoices. Frames are
             processed on the device. On Android, QR codes are decoded on the device by Google ML Kit.</li>
@@ -82,7 +112,7 @@
         <li><strong>Internet.</strong> The app uses it to talk to Google's APIs.</li>
     </ul>
 
-    <h2>5. Third parties</h2>
+    <h2>6. Third parties</h2>
     <p>The app talks directly to Google: Google Sign-In, Google Identity Services, the Sheets API and the
         Drive API. On Android, Google Play services handles sign-in and ML Kit handles QR decoding. ML Kit
         decodes on the device, but Google may collect anonymous usage and performance metrics from it.
@@ -92,7 +122,7 @@
         web app itself is hosted on Cloudflare Pages, which may log visitors' IP addresses. There is no
         other third-party service.</p>
 
-    <h2>6. Keeping and deleting your data</h2>
+    <h2>7. Keeping and deleting your data</h2>
     <ul>
         <li>To remove the app's access to your Google account, sign out in the app or revoke it at
             <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
@@ -102,20 +132,20 @@
             there.</li>
     </ul>
 
-    <h2>7. Your rights</h2>
+    <h2>8. Your rights</h2>
     <p>Because I hold no personal data about you, there is nothing for me to access, correct, export or
         erase. You control all of it directly on your device and in your Google account. If you are in
         the EU, you keep your rights under the GDPR, including the right to complain to a data
         protection authority. In Portugal, that's the CNPD.</p>
 
-    <h2>8. Children</h2>
+    <h2>9. Children</h2>
     <p>The app is not directed at children under 16 and is not meant to be used by them.</p>
 
-    <h2>9. Changes</h2>
+    <h2>10. Changes</h2>
     <p>If this policy changes, the new version will be posted on this page with a new "Last updated"
-        date. Changes to how the app uses Google data will be posted here before they take effect.</p>
+        date. Changes to how the app uses or protects Google data will be posted here before they take effect.</p>
 
-    <h2>10. Contact</h2>
+    <h2>11. Contact</h2>
     <p>For questions about this policy, get in touch through <a href="https://www.pedrovicente.pt">pedrovicente.pt</a>.</p>
 
     <footer>See also the <a href="terms.html">Terms of Service</a>. · <a href="./">Home</a> · <a href="app.html">Open the app</a></footer>
