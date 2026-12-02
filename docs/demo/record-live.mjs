@@ -80,7 +80,9 @@ async function startScreenRecording() {
 }
 
 async function main() {
-  await makeFixtures(); // invoice.jpg, and the fake camera feed showing the invoice's QR code
+  // invoice.jpg, and the fake camera feed showing the invoice's QR code. Rendered with the installed
+  // Chrome, like the rest of this script, so Playwright's own browsers needn't be downloaded.
+  await makeFixtures({ channel: 'chrome' });
   const browser = await chromium.launch({
     channel: 'chrome',
     headless: false,

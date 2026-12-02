@@ -50,11 +50,12 @@ function receiptHtml(qrDataUrl) {
   </div></body></html>`;
 }
 
-export async function makeFixtures() {
+/** [launchOptions] picks the browser that renders them, e.g. `{ channel: 'chrome' }` for the installed Chrome. */
+export async function makeFixtures(launchOptions = {}) {
   mkdirSync(BUILD_DIR, { recursive: true });
   const qrDataUrl = await QRCode.toDataURL(QR_PAYLOAD, { margin: 2, width: 380, errorCorrectionLevel: 'M' });
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(launchOptions);
   const page = await browser.newPage({ viewport: { width: 640, height: 1000 }, deviceScaleFactor: 2 });
   await page.setContent(receiptHtml(qrDataUrl));
   await page.screenshot({ path: `${BUILD_DIR}invoice.jpg`, type: 'jpeg', quality: 88 });
