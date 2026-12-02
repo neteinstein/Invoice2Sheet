@@ -1,7 +1,6 @@
 package org.neteinstein.receipt2sheet.ui.screens.signin
 
 import org.neteinstein.receipt2sheet.platform.tr
-import org.neteinstein.receipt2sheet.ui.components.CopyrightFooter
 import org.neteinstein.receipt2sheet.ui.components.LegalNotice
 
 import androidx.compose.foundation.background
@@ -149,8 +148,6 @@ fun SignInScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             LegalNotice()
-            Spacer(Modifier.height(10.dp))
-            CopyrightFooter()
         }
     }
 }
